@@ -1,0 +1,42 @@
+import { defineStore, acceptHMRUpdate } from 'pinia'
+import { persist } from './persist'
+
+function defaultQuality() {
+  const mobile = window.matchMedia?.('(max-width: 768px)').matches
+  return mobile ? 'balanced' : 'high'
+}
+
+export const useSettingsStore = defineStore('settings', {
+  state: () => ({
+    locale: 'bg',
+    dark: true,
+    /** 'balanced' | 'high' – high enables bloom & full pixel ratio */
+    quality: defaultQuality(),
+    /** 'female' | 'male' – used for the reproductive system and gonads */
+    sex: 'female',
+    labels: true,
+    autoRotate: false,
+    animate: true,
+    reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
+    onboarded: false
+  }),
+  actions: {
+    setLocale(l) {
+      this.locale = l
+    },
+    toggleLocale() {
+      this.locale = this.locale === 'bg' ? 'en' : 'bg'
+    },
+    toggleDark() {
+      this.dark = !this.dark
+    }
+  }
+})
+
+export function initSettingsPersistence(store) {
+  persist(store, 'sh.settings', ['locale', 'dark', 'quality', 'sex', 'labels', 'autoRotate', 'animate', 'onboarded'])
+}
+
+if (import.meta.hot) {
+  import.meta.hot.accept(acceptHMRUpdate(useSettingsStore, import.meta.hot))
+}

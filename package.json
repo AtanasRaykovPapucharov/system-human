@@ -1,0 +1,45 @@
+{
+  "name": "system-human",
+  "version": "1.0.0",
+  "description": "Система Човек (System Human) — интерактивен 3D атлас на системите в човешкия организъм",
+  "productName": "Система Човек",
+  "author": "System Human",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "preview": "node scripts/serve.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "lint": "eslint \"./src/**/*.{js,vue}\"",
+    "format": "prettier --write \"**/*.{js,vue,scss,html,md,json}\" --ignore-path .gitignore",
+    "postinstall": "quasar prepare",
+    "build:preview": "PREVIEW_BUILD=1 quasar build",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@quasar/extras": "^2.1.0",
+    "pinia": "^4.1.0",
+    "quasar": "^2.36.0",
+    "three": "^0.187.0",
+    "vue": "^3.5.0",
+    "vue-i18n": "^11.4.27",
+    "vue-router": "^5.0.0"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^3.10.4",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^16.5.0",
+    "postcss": "^8.5.0",
+    "prettier": "^3.6.0",
+    "sass-embedded": "^1.109.0"
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10"
+  }
+}
