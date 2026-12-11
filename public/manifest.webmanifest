@@ -2,9 +2,17 @@
   "name": "Система Човек · System Human",
   "short_name": "Система Човек",
   "description": "Интерактивен 3D атлас на системите в човешкия организъм",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0c1a2c",
   "theme_color": "#0c1a2c",
-  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "scope": "./"
 }

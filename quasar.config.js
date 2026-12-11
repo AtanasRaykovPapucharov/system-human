@@ -33,7 +33,8 @@ export default defineConfig((ctx) => {
         boot: r('./src/boot'),
         assets: r('./src/assets')
       },
-      publicPath: preview ? './' : '/',
+      // в хъба: gamebookhub.com/systemhuman/ (vercel.json пренасочва /systemhuman/… и на собствения адрес)
+      publicPath: preview ? './' : '/systemhuman/',
       extendViteConf(viteConf) {
         viteConf.build = viteConf.build || {}
         viteConf.build.chunkSizeWarningLimit = 1200
