@@ -17,7 +17,13 @@
       <router-link v-for="sid in part.systems" :key="sid" :to="`/explore/${sid}/${part.id}`" class="chip-btn pp__chip" :style="{ '--c': systemsById[sid].color }" :class="{ 'is-active': sid === system?.id }">
         <span class="sys-dot" :style="{ '--c': systemsById[sid].color }" />{{ tx(systemsById[sid].name) }}
       </router-link>
-      <q-btn flat dense no-caps icon="sym_r_zoom_in" :label="$t('tools.focus')" class="pp__zoom" @click="emit('focus')" />
+      <span class="pp__actions">
+        <ReadAloud :text="readText" :watch-key="part.id" />
+        <q-btn flat dense round icon="sym_r_share" :aria-label="$t('common.share')" @click="share">
+          <q-tooltip>{{ $t('common.share') }}</q-tooltip>
+        </q-btn>
+        <q-btn flat dense no-caps icon="sym_r_zoom_in" :label="$t('tools.focus')" class="pp__zoom" @click="emit('focus')" />
+      </span>
     </div>
 
     <p class="t-body">{{ tx(part.desc) }}</p>
@@ -48,13 +54,38 @@
 
 <script setup>
 import { computed } from 'vue'
+import { copyToClipboard, useQuasar } from 'quasar'
+import { useI18n } from 'vue-i18n'
 import { systemsById, diseasesById } from 'src/data'
 import { useTx } from 'src/composables/useTx'
+import ReadAloud from 'components/ReadAloud.vue'
 
 const props = defineProps({ part: { type: Object, required: true }, system: { type: Object, default: null } })
 const emit = defineEmits(['close', 'step', 'focus', 'disease'])
 const { tx } = useTx()
 const diseases = computed(() => props.part.diseaseIds.map((id) => diseasesById[id]))
+const $q = useQuasar()
+const { t } = useI18n()
+
+function readText() {
+  const p = props.part
+  return [tx(p.name), tx(p.desc), t('common.functions') + ': ' + p.functions.map(tx).join('. '), t('common.fact') + ': ' + tx(p.fact)].join('. ')
+}
+
+async function share() {
+  const url = location.href
+  const title = tx(props.part.name)
+  try {
+    if (navigator.share && $q.platform.is.mobile) {
+      await navigator.share({ title, url })
+      return
+    }
+    await copyToClipboard(url)
+    $q.notify({ message: t('common.linkCopied'), icon: 'sym_r_check_circle', color: 'positive' })
+  } catch {
+    /* the user closed the share sheet */
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -84,9 +115,15 @@ const diseases = computed(() => props.part.diseaseIds.map((id) => diseasesById[i
     height: 30px;
     font-size: 0.8125rem;
   }
+  &__actions {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--muted);
+  }
   &__zoom {
     color: var(--accent);
-    margin-left: auto;
   }
   &__h {
     margin: 18px 0 8px;
@@ -111,7 +148,7 @@ const diseases = computed(() => props.part.diseaseIds.map((id) => diseasesById[i
     background: color-mix(in srgb, var(--c) 10%, var(--bg-2));
     border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
     .q-icon {
-      color: var(--c);
+      color: var(--c-ink, var(--c));
     }
   }
   &__fact-title {

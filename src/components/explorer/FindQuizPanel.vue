@@ -4,7 +4,7 @@
       <h2 class="t-h2">{{ $t('modes.quiz') }}</h2>
       <p class="t-body">{{ $t('explorer.quizIntro', { n: rounds }) }}</p>
       <p v-if="best" class="t-small t-muted">{{ $t('explorer.quizBest', { pct: best }) }}</p>
-      <q-btn unelevated color="primary" no-caps icon="sym_r_target" :label="$t('common.start')" class="q-mt-sm" @click="start" />
+      <q-btn unelevated color="primary" no-caps icon="sym_r_target" :label="$t('common.start')" class="q-mt-sm" :disable="!rounds" @click="start" />
     </template>
 
     <template v-else-if="!q.done">
@@ -12,7 +12,7 @@
         <span class="t-small t-muted">{{ q.index + 1 }} / {{ q.queue.length }}</span>
         <span class="t-small">{{ $t('explorer.quizScore') }}: <b>{{ q.score }}</b></span>
       </div>
-      <q-linear-progress :value="(q.index + (q.answered !== null ? 1 : 0)) / q.queue.length" rounded size="4px" :style="{ color: system.color }" class="q-mb-md" />
+      <q-linear-progress :value="(q.index + (q.answered !== null ? 1 : 0)) / q.queue.length" rounded size="4px" :style="{ '--c': system.color, color: 'var(--c-ink, var(--c))' }" class="q-mb-md" />
       <div class="fq__prompt">
         <span class="t-small t-muted">{{ $t('explorer.quizFind') }}</span>
         <div class="t-h2">{{ tx(target?.name) }}</div>
@@ -47,6 +47,7 @@ import { useSettingsStore } from 'stores/settings'
 import { useTx } from 'src/composables/useTx'
 
 const props = defineProps({ system: { type: Object, required: true } })
+const emit = defineEmits(['skip'])
 const explorer = useExplorerStore()
 const progress = useProgressStore()
 const settings = useSettingsStore()
@@ -54,7 +55,8 @@ const { tx } = useTx()
 
 const q = computed(() => explorer.quiz)
 const target = computed(() => explorer.quizTarget)
-const pool = computed(() => props.system.partIds.filter((id) => id !== 'skin' && partVisibleForSex(partsById[id], settings.sex)))
+// the skin wraps everything, so it is only a valid target in the integumentary system
+const pool = computed(() => props.system.partIds.filter((id) => (id !== 'skin' || props.system.id === 'integumentary') && partVisibleForSex(partsById[id], settings.sex)))
 const rounds = computed(() => Math.min(8, pool.value.length))
 const pct = computed(() => Math.round((q.value.score / Math.max(1, q.value.queue.length)) * 100))
 const best = computed(() => progress.findBest[props.system.id] || 0)
@@ -63,7 +65,7 @@ function start() {
   explorer.startQuiz(pool.value, rounds.value)
 }
 function skip() {
-  explorer.answerQuiz('__skip__')
+  emit('skip')
 }
 watch(
   () => q.value.done,

@@ -9,6 +9,8 @@ export default {
     explore: 'Atlas',
     diseases: 'Diseases',
     quiz: 'Quiz',
+    cards: 'Cards',
+    glossary: 'Glossary',
     about: 'About',
     search: 'Search'
   },
@@ -20,6 +22,8 @@ export default {
     part: 'part',
     partsCount: '{n} parts | {n} part | {n} parts',
     diseasesCount: '{n} diseases | {n} disease | {n} diseases',
+    share: 'Share',
+    linkCopied: 'Link copied',
     close: 'Close',
     back: 'Back',
     next: 'Next',
@@ -47,6 +51,11 @@ export default {
     yes: 'Yes',
     no: 'No'
   },
+  viewer: {
+    noWebgl: 'Your browser does not support WebGL, so the 3D model cannot be shown. Try an up-to-date Chrome, Firefox, Edge or Safari.',
+    lost: 'The graphics processor stopped the 3D view (often due to low memory on phones).',
+    reload: 'Reload'
+  },
   modes: {
     explore: 'Explore',
     process: 'How it works',
@@ -69,6 +78,7 @@ export default {
     resetView: 'Reset view',
     focus: 'Zoom to it',
     quality: 'High quality',
+    more: 'More',
     settings: 'View settings'
   },
   explorer: {
@@ -100,7 +110,6 @@ export default {
     sexToggle: 'Show anatomy'
   },
   home: {
-    eyebrow: '12 systems · {parts} organs and parts · {diseases} diseases',
     title: 'System Human',
     lead: 'Turn the body around, open it layer by layer and see how the organs work – from the heartbeat to the journey of a single bite.',
     ctaExplore: 'Open the atlas',
@@ -112,6 +121,9 @@ export default {
     progressStats: 'Studied {n} of {total} organs and parts',
     resetProgress: 'Clear progress',
     resetConfirm: 'Do you really want to clear all your progress?',
+    factTitle: 'Did you know…',
+    factNext: 'Another fact',
+    factOpen: 'See it on the model',
     howTitle: 'How to learn',
     how: [
       { title: 'Explore', text: 'Tap an organ and read about its structure and functions.' },
@@ -150,9 +162,51 @@ export default {
       partFunction: 'Which part has this function: “{fn}”?',
       partSystem: 'Which system does “{part}” belong to?',
       diseasePart: 'Which organ does “{disease}” affect?',
+      diseaseSymptoms: 'Which disease causes: {symptoms}?',
       latin: 'Which organ is called “{latin}” in Latin?',
       fact: 'Which part is this about: “{fact}”'
     }
+  },
+  cards: {
+    title: 'Flashcards',
+    lead: 'Learn the organs with cards: see the name, recall what the organ does, flip the card and check. Cards you know come back less often.',
+    reverse: 'Reverse cards – guess the organ from its description',
+    boxes: 'Cards by box',
+    due: '{n} to review',
+    allDone: 'All reviewed',
+    how: 'How it works: every card starts in box 1. “I know it” moves it up a box and it returns after 1, 3, 7 or 16 days. “Again” sends it back to box 1.',
+    flip: 'Flip',
+    askFront: 'What does this organ do? Recall it, then flip.',
+    askBack: 'Which organ is this? Recall it, then flip.',
+    again: 'Again',
+    know: 'I know it',
+    keys: 'Space – flip · 1 – again · 2 – I know it',
+    done: 'You knew {known} of {total} cards',
+    doneHint: 'Cards you didn’t know will come back in your next review.',
+    more: 'More cards',
+    decks: 'Back to decks'
+  },
+  badges: {
+    title: 'Achievements',
+    systems: 'Mastered systems',
+    unlocked: 'New achievement!',
+    see: 'View'
+  },
+  speech: {
+    read: 'Read aloud',
+    stop: 'Stop reading',
+    noVoice: 'This device has no voice installed for this language'
+  },
+  pwa: {
+    updated: 'A new version of the app is available.',
+    reload: 'Update',
+    offline: 'No internet – you are working offline.'
+  },
+  glossary: {
+    title: 'Glossary',
+    lead: 'All {n} organs and parts from A to Z, with their Latin names. Tap a name to see it on the model.',
+    search: 'Search in English, Bulgarian or Latin…',
+    letters: 'Letters'
   },
   search: {
     placeholder: 'Search an organ, system or disease',
@@ -169,10 +223,20 @@ export default {
       'The content is for education only. It is not medical advice and does not replace an examination or consultation with a doctor. In an emergency call 112.',
     techTitle: 'Technology',
     tech: 'Vue 3, Quasar, Pinia, vue-i18n, three.js. Hosting: Vercel.',
+    shortcutsTitle: 'Atlas keyboard shortcuts',
+    shortcuts: [
+      '← / → – previous / next organ or step',
+      'Esc – close the selected organ',
+      '1–4 – mode: explore, how it works, diseases, find it',
+      'R – reset view · F – zoom to selection',
+      'C – other systems · L – labels · I – isolate · A – animation',
+      'Space – pause the process · / or Ctrl+K – search'
+    ],
     controlsTitle: 'Controls',
     controls: ['Drag – rotate the model', 'Scroll / pinch – zoom', 'Right-drag / two fingers – pan', 'Tap – select an organ']
   },
   notFound: {
+    short: 'Page not found',
     title: 'This page is missing, like an appendix after surgery',
     text: 'The address doesn’t exist. Head back to the atlas.',
     back: 'Back home'

@@ -210,6 +210,16 @@ export default {
       causes: t('Най-често доброкачествен тумор (аденом) на хипофизата или генетични причини.', 'Most often a benign pituitary tumour (adenoma) or genetic causes.'),
       prevention: t('Ранно откриване при проследяване на растежа на децата.', 'Early detection by tracking children’s growth.'),
       treatment: t('Операция, лекарства или лечение с растежен хормон.', 'Surgery, medication or growth hormone therapy.')
+    },
+    {
+      id: 'cushing',
+      name: t('Синдром на Кушинг', 'Cushing’s syndrome'),
+      parts: ['adrenals', 'pituitary'],
+      desc: t('Продължително излишно количество кортизол – от тумор на хипофизата или надбъбречната жлеза или от лечение с кортикостероиди.', 'Long-term excess of cortisol – from a pituitary or adrenal tumour or from corticosteroid treatment.'),
+      symptoms: L(['Наддаване в лицето и корема', 'Weight gain in the face and abdomen'], ['Лилави стрии', 'Purple stretch marks'], ['Високо кръвно и кръвна захар', 'High blood pressure and blood sugar'], ['Слаби мускули и кости', 'Weak muscles and bones']),
+      causes: t('Продължителен прием на кортикостероиди, аденом на хипофизата или тумор на надбъбречната жлеза.', 'Long-term corticosteroid use, a pituitary adenoma or an adrenal tumour.'),
+      prevention: t('Кортикостероиди само по лекарско предписание и в най-ниската нужна доза.', 'Corticosteroids only on prescription and at the lowest effective dose.'),
+      treatment: t('Постепенно намаляване на кортикостероидите, операция на тумора или лекарства, потискащи кортизола.', 'Gradually reducing corticosteroids, surgery on the tumour or cortisol-lowering medicines.')
     }
   ]
 }

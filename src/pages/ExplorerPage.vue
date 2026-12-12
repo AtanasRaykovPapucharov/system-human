@@ -24,7 +24,7 @@
         <ModeSwitch :model-value="explorer.mode" :style="{ '--c': system.color }" @update:model-value="setMode" />
       </div>
       <div class="explorer__panel-body">
-        <ExplorerPanel @focus="focusSelected" @select="select" @system="goSystem" @step="stepPart" />
+        <ExplorerPanel @focus="focusSelected" @select="select" @system="goSystem" @step="stepPart" @skip="onPick('__skip__')" />
       </div>
     </aside>
 
@@ -34,7 +34,7 @@
           <ModeSwitch v-if="system" :model-value="explorer.mode" :style="{ '--c': system.color }" @update:model-value="setMode" @pointerdown.stop />
         </div>
       </template>
-      <ExplorerPanel @focus="focusSelected" @select="select" @system="goSystem" @step="stepPart" />
+      <ExplorerPanel @focus="focusSelected" @select="select" @system="goSystem" @step="stepPart" @skip="onPick('__skip__')" />
     </BottomSheet>
   </q-page>
 </template>
@@ -131,8 +131,9 @@ function onViewerReady() {
 // ── Picking on the model ─────────────────────────────────
 let flashTimer = null
 function onPick(id) {
-  if (explorer.mode === 'quiz' && explorer.quiz.active && !explorer.quiz.done) {
-    if (!id || explorer.quiz.answered !== null) return
+  if (explorer.mode === 'quiz') {
+    // in quiz mode the model is only a game board
+    if (!explorer.quiz.active || explorer.quiz.done || !id || explorer.quiz.answered !== null) return
     const target = explorer.quiz.queue[explorer.quiz.index]
     const ok = explorer.answerQuiz(id)
     flash.value = { id, ok, target }
@@ -212,9 +213,40 @@ const labels = computed(() => {
   return out
 })
 
+// ── Keyboard shortcuts ───────────────────────────────────
+const MODE_KEYS = { 1: 'explore', 2: 'process', 3: 'diseases', 4: 'quiz' }
+function onKey(e) {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return
+  const tag = e.target?.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable || document.querySelector('.q-dialog')) return
+  const k = e.key.toLowerCase()
+  if (k === 'arrowright' || k === 'arrowleft') {
+    if (explorer.mode === 'explore' && system.value) stepPart(k === 'arrowright' ? 1 : -1)
+    else if (explorer.mode === 'process' && system.value) {
+      const n = system.value.process.steps.length
+      explorer.processStep = (explorer.processStep + (k === 'arrowright' ? 1 : -1) + n) % n
+    } else return
+  } else if (k === 'escape') {
+    if (explorer.selectedPartId) select(null)
+    else if (explorer.diseaseId) explorer.selectDisease(null)
+    else return
+  } else if (k === 'r') explorer.resetCamera()
+  else if (k === 'f') focusSelected()
+  else if (k === 'c') explorer.context = !explorer.context
+  else if (k === 'l') settings.labels = !settings.labels
+  else if (k === 'i') explorer.isolate = !explorer.isolate
+  else if (k === 'a') settings.animate = !settings.animate
+  else if (k === ' ' && explorer.mode === 'process') explorer.playing = !explorer.playing
+  else if (MODE_KEYS[k] && system.value) setMode(MODE_KEYS[k])
+  else return
+  e.preventDefault()
+}
+window.addEventListener('keydown', onKey)
+
 onBeforeUnmount(() => {
   clearTimeout(flashTimer)
   explorer.hover(null)
+  window.removeEventListener('keydown', onKey)
 })
 </script>
 

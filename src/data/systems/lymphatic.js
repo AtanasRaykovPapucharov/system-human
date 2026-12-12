@@ -152,6 +152,16 @@ export default {
       causes: t('Пренос чрез кръв, незащитен полов контакт, от майка на дете.', 'Spread through blood, unprotected sex, mother to child.'),
       prevention: t('Презервативи, стерилни игли, тестване, PrEP.', 'Condoms, sterile needles, testing, PrEP.'),
       treatment: t('Антиретровирусната терапия позволява нормална продължителност на живота.', 'Antiretroviral therapy allows a normal life expectancy.')
+    },
+    {
+      id: 'mononucleosis',
+      name: t('Инфекциозна мононуклеоза', 'Infectious mononucleosis'),
+      parts: ['lymph_nodes', 'spleen', 'tonsils'],
+      desc: t('Вирусна инфекция (вирус на Епщайн–Бар), честа при тийнейджъри. Наричат я „болестта на целувката“.', 'A viral infection (Epstein–Barr virus) common in teenagers, nicknamed the “kissing disease”.'),
+      symptoms: L(['Температура и силна умора', 'Fever and severe tiredness'], ['Болно гърло с налепи по сливиците', 'Sore throat with coated tonsils'], ['Подути шийни възли', 'Swollen neck nodes'], ['Уголемен далак', 'Enlarged spleen']),
+      causes: t('Вирусът на Епщайн–Бар, предаван чрез слюнка.', 'The Epstein–Barr virus, spread through saliva.'),
+      prevention: t('Без общи чаши, прибори и целувки с болен човек.', 'Do not share cups or cutlery with, or kiss, someone who is ill.'),
+      treatment: t('Почивка, течности, средства срещу температурата. Без контактни спортове около месец – далакът може да се разкъса.', 'Rest, fluids, fever relief. No contact sports for about a month – the spleen can rupture.')
     }
   ]
 }

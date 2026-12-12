@@ -244,6 +244,29 @@ export default {
       causes: t('Дискова херния, стеснение на гръбначния канал, неправилно вдигане на тежести.', 'Disc herniation, spinal stenosis, improper lifting.'),
       prevention: t('Правилна стойка, укрепване на мускулите, вдигане с изправен гръб.', 'Good posture, strong core, lifting with a straight back.'),
       treatment: t('Обезболяващи, физиотерапия, рядко операция.', 'Pain relief, physiotherapy, surgery in rare cases.')
+    },
+    {
+      id: 'migraine',
+      name: t('Мигрена', 'Migraine'),
+      parts: ['cerebrum', 'brainstem'],
+      desc: t(
+        'Пристъпно, често едностранно пулсиращо главоболие, което може да трае от няколко часа до 3 дни. При някои хора се предшества от „аура“.',
+        'Recurring, often one-sided throbbing headaches lasting from hours up to 3 days. In some people they are preceded by an “aura”.'
+      ),
+      symptoms: L(['Пулсираща болка, често от едната страна', 'Throbbing pain, often on one side'], ['Чувствителност към светлина и шум', 'Sensitivity to light and noise'], ['Гадене', 'Nausea'], ['Аура: трептящи светлини, изтръпване', 'Aura: flickering lights, tingling']),
+      causes: t('Наследственост; отключва се от недоспиване, стрес, пропуснато хранене, хормонални промени, някои храни.', 'Heredity; triggered by poor sleep, stress, skipped meals, hormonal changes, some foods.'),
+      prevention: t('Редовен сън и хранене, достатъчно вода, дневник за отключващите фактори.', 'Regular sleep and meals, enough water, a diary of triggers.'),
+      treatment: t('Покой в тъмна стая, обезболяващи и специфични лекарства (триптани); профилактично лечение при чести пристъпи.', 'Rest in a dark room, pain relief and specific medicines (triptans); preventive treatment for frequent attacks.')
+    },
+    {
+      id: 'concussion',
+      name: t('Мозъчно сътресение', 'Concussion'),
+      parts: ['cerebrum', 'brainstem'],
+      desc: t('Временно нарушение на мозъчната функция след удар по главата – чест при спорт и падания.', 'A temporary disturbance of brain function after a blow to the head – common in sport and falls.'),
+      symptoms: L(['Главоболие, замаяност', 'Headache, dizziness'], ['Объркване, забравяне на случилото се', 'Confusion, forgetting what happened'], ['Гадене, повръщане', 'Nausea, vomiting'], ['Краткотрайна загуба на съзнание', 'Brief loss of consciousness']),
+      causes: t('Удар или рязко разтърсване на главата.', 'A blow or a violent jolt to the head.'),
+      prevention: t('Каска при колоездене, тротинетка и ски; предпазни колани; безопасна игрова среда.', 'A helmet for cycling, scooters and skiing; seat belts; safe play areas.'),
+      treatment: t('Покой за мозъка и тялото, постепенно връщане към училище и спорт. При повръщане, сънливост или влошаване – спешно (112).', 'Physical and mental rest, a gradual return to school and sport. Vomiting, drowsiness or worsening needs emergency care (112).')
     }
   ]
 }

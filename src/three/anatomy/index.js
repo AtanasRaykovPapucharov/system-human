@@ -9,6 +9,7 @@ import { buildUrinary } from './urinary'
 import { buildLymphatic } from './lymphatic'
 import { buildSensory } from './sensory'
 import { buildReproductive } from './reproductive'
+import { buildIntegumentary } from './integumentary'
 
 /** Ordered list of model builders. The skin is generated separately (body/shell.js). */
 export const BUILDERS = [
@@ -22,5 +23,6 @@ export const BUILDERS = [
   buildUrinary,
   buildLymphatic,
   buildSensory,
-  buildReproductive
+  buildReproductive,
+  buildIntegumentary
 ]

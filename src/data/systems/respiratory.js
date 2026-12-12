@@ -188,6 +188,16 @@ export default {
       causes: t('Тютюнопушене (вкл. пасивно), радон, азбест, замърсяване.', 'Smoking (including passive), radon, asbestos, pollution.'),
       prevention: t('Без тютюн, защита от вредни вещества, скрининг при високорискови.', 'No tobacco, protection from hazards, screening for high-risk people.'),
       treatment: t('Операция, химио-, лъче-, имуно- и таргетна терапия.', 'Surgery, chemotherapy, radiotherapy, immunotherapy and targeted therapy.')
+    },
+    {
+      id: 'influenza',
+      name: t('Грип', 'Influenza (flu)'),
+      parts: ['nasal_cavity', 'pharynx', 'trachea', 'bronchi'],
+      desc: t('Остра вирусна инфекция на дихателните пътища, която идва на сезонни вълни през зимата.', 'An acute viral infection of the airways that comes in seasonal waves in winter.'),
+      symptoms: L(['Внезапна висока температура', 'Sudden high fever'], ['Болки в мускулите и главата', 'Muscle aches and headache'], ['Суха кашлица, болно гърло', 'Dry cough, sore throat'], ['Силна умора', 'Severe tiredness']),
+      causes: t('Грипни вируси A и B, предавани по въздушно-капков път и чрез замърсени ръце.', 'Influenza A and B viruses spread by droplets and contaminated hands.'),
+      prevention: t('Ежегодна грипна ваксина, миене на ръцете, кашляне в лакътя, проветряване.', 'A yearly flu vaccine, hand washing, coughing into your elbow, fresh air.'),
+      treatment: t('Почивка, течности, средства срещу температурата; при рискови групи – антивирусни лекарства. Антибиотиците не действат на вируси.', 'Rest, fluids, fever relief; antivirals for high-risk groups. Antibiotics do not work on viruses.')
     }
   ]
 }

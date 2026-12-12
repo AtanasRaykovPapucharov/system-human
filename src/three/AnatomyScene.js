@@ -20,7 +20,7 @@ function heartbeat(t, bpm = 66) {
 }
 
 export class AnatomyScene {
-  constructor(container, { quality = 'balanced', dark = true, onPick, onHover, onReady, labelsLayer } = {}) {
+  constructor(container, { quality = 'balanced', dark = true, onPick, onHover, onReady, onContextLost, labelsLayer } = {}) {
     this.container = container
     this.labelsLayer = labelsLayer
     this.quality = quality
@@ -28,6 +28,7 @@ export class AnatomyScene {
     this.onPick = onPick
     this.onHover = onHover
     this.onReady = onReady
+    this.onContextLost = onContextLost
     this.parts = new Map()
     this.flows = {}
     this.flowMeshes = {}
@@ -75,6 +76,12 @@ export class AnatomyScene {
     this.renderer.toneMappingExposure = this.dark ? 1.05 : 0.82
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
     this.renderer.domElement.classList.add('anatomy-canvas')
+    this._onLost = (e) => {
+      e.preventDefault()
+      this.renderer.setAnimationLoop(null)
+      this.onContextLost?.()
+    }
+    this.renderer.domElement.addEventListener('webglcontextlost', this._onLost)
     container.appendChild(this.renderer.domElement)
 
     this.scene = new THREE.Scene()
@@ -297,7 +304,7 @@ export class AnatomyScene {
           if (v.selected === part.id) state = 'selected'
           else if (v.hovered === part.id && state !== 'focus') state = state === 'dim' ? 'dimhover' : 'hover'
           if (v.flash?.id === part.id) state = v.flash.ok ? 'correct' : 'wrong'
-          if (v.flash && !v.flash.ok && v.flash.target === part.id) state = 'focus'
+          if (v.flash && !v.flash.ok && v.flash.target === part.id) state = 'correct'
         } else if (part.id !== 'skin') {
           const muscle = part.systems.includes('muscular') && !part.systems.includes('respiratory')
           state = v.context && !muscle ? 'ghost' : 'hidden'
@@ -669,6 +676,12 @@ export class AnatomyScene {
     if (!this.userMoved && !this.tween) this.frameView(false)
   }
 
+  setQuality(q) {
+    this.quality = q
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q === 'high' ? 2 : 1.5))
+    this.resize()
+  }
+
   setDark(dark) {
     this.dark = dark
     for (const mesh of Object.values(this.flowMeshes)) {
@@ -690,6 +703,7 @@ export class AnatomyScene {
       el.removeEventListener('pointerup', this._onUp)
       el.removeEventListener('pointermove', this._onMove)
       el.removeEventListener('pointerleave', this._onLeave)
+      el.removeEventListener('webglcontextlost', this._onLost)
     }
     this.controls?.dispose()
     this.scene?.traverse((o) => {

@@ -58,7 +58,7 @@ const modes = [
       color: var(--ink);
       box-shadow: 0 1px 0 var(--line-strong) inset, 0 4px 14px rgba(0, 0, 0, 0.12);
       :deep(.q-icon) {
-        color: var(--c, var(--accent));
+        color: var(--c-ink, var(--c, var(--accent)));
       }
     }
     &:disabled {

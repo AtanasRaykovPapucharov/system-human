@@ -19,6 +19,12 @@
         </ul>
       </section>
       <section>
+        <h2 class="t-h3">{{ $t('about.shortcutsTitle') }}</h2>
+        <ul>
+          <li v-for="(c, i) in shortcuts" :key="i">{{ c }}</li>
+        </ul>
+      </section>
+      <section>
         <h2 class="t-h3">{{ $t('about.techTitle') }}</h2>
         <p>{{ $t('about.tech') }}</p>
       </section>
@@ -33,6 +39,7 @@ import { useI18n } from 'vue-i18n'
 defineOptions({ name: 'AboutPage' })
 const { tm, rt } = useI18n()
 const controls = computed(() => tm('about.controls').map((c) => rt(c)))
+const shortcuts = computed(() => tm('about.shortcuts').map((c) => rt(c)))
 </script>
 
 <style lang="scss" scoped>

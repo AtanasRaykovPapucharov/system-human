@@ -2,12 +2,16 @@
   <div ref="wrap" class="anatomy-viewer">
     <div ref="labelsEl" class="atlas-labels" aria-hidden="true" />
     <transition name="fade">
-      <div v-if="!ready" class="anatomy-viewer__loading">
+      <div v-if="!ready && !error" class="anatomy-viewer__loading">
         <div class="anatomy-viewer__spinner" />
         <span class="t-small t-muted">{{ $t('common.loading') }}</span>
       </div>
     </transition>
-    <div v-if="error" class="anatomy-viewer__error t-small">{{ error }}</div>
+    <div v-if="error" class="anatomy-viewer__error" role="alert">
+      <q-icon name="sym_r_view_in_ar" size="40px" />
+      <p class="t-body q-mb-xs">{{ $t(error === 'lost' ? 'viewer.lost' : 'viewer.noWebgl') }}</p>
+      <q-btn v-if="error === 'lost'" flat no-caps color="primary" :label="$t('viewer.reload')" @click="reload" />
+    </div>
   </div>
 </template>
 
@@ -32,6 +36,10 @@ const scene = shallowRef(null)
 onMounted(async () => {
   try {
     // three.js and the model builders are loaded on demand to keep the first page light
+    if (!hasWebGL()) {
+      error.value = 'nowebgl'
+      return
+    }
     const { AnatomyScene } = await import('src/three/AnatomyScene')
     const s = new AnatomyScene(wrap.value, {
       quality: props.quality,
@@ -39,6 +47,7 @@ onMounted(async () => {
       labelsLayer: labelsEl.value,
       onPick: (id) => emit('pick', id),
       onHover: (id) => emit('hover', id),
+      onContextLost: () => (error.value = 'lost'),
       onReady: () => {
         ready.value = true
         emit('ready')
@@ -51,11 +60,23 @@ onMounted(async () => {
     s.setLabels(props.labels)
   } catch (e) {
     console.error(e)
-    error.value = 'WebGL: ' + (e?.message || e)
+    error.value = 'nowebgl'
   }
 })
 
 onBeforeUnmount(() => scene.value?.dispose())
+
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas')
+    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+function reload() {
+  location.reload()
+}
 
 watch(
   () => props.view,
@@ -71,6 +92,10 @@ watch(
   () => props.insets,
   (i) => scene.value?.setInsets(i),
   { deep: true }
+)
+watch(
+  () => props.quality,
+  (q) => scene.value?.setQuality(q)
 )
 watch(
   () => props.dark,
@@ -115,10 +140,18 @@ defineExpose({
   }
   &__error {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 8px;
+    padding: 24px;
+    text-align: center;
     color: var(--muted);
+    z-index: 3;
+    p {
+      max-width: 36ch;
+    }
   }
 }
 @keyframes spin {

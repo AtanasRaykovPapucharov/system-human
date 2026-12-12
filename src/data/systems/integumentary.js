@@ -36,7 +36,7 @@ export default {
       {
         title: t('При студ', 'In the cold'),
         text: t('Съдовете се свиват, космите се изправят („настръхване“), а мускулите треперят, за да произведат топлина.', 'Vessels narrow, hairs stand up (“goosebumps”) and muscles shiver to make heat.'),
-        parts: ['skin']
+        parts: ['skin', 'hair']
       }
     ]
   },
@@ -57,6 +57,42 @@ export default {
         ['Синтез на витамин D под действие на слънцето', 'Makes vitamin D in sunlight']
       ),
       fact: t('Всяка минута губим около 30 000–40 000 мъртви кожни клетки.', 'We shed about 30,000–40,000 dead skin cells every minute.')
+    },
+    {
+      id: 'hair',
+      latin: 'Pili',
+      name: t('Коса и косми', 'Hair'),
+      desc: t(
+        'Космите са нишки от мъртви клетки, изпълнени с белтъка кератин. Растат от космени фоликули в дермата, до които има мастна жлеза и малък мускул, който изправя косъма.',
+        'Hairs are strands of dead cells packed with the protein keratin. They grow from hair follicles in the dermis, each with an oil gland and a tiny muscle that makes the hair stand up.'
+      ),
+      functions: L(
+        ['Пази скалпа от слънце и студ', 'Protects the scalp from sun and cold'],
+        ['Миглите и веждите пазят очите от прах и пот', 'Eyelashes and eyebrows keep dust and sweat out of the eyes'],
+        ['Космите по кожата усилват усещането за допир', 'Body hairs make the sense of touch more sensitive']
+      ),
+      fact: t(
+        'На главата растат около 100 000 косъма, като всеки расте с около 1 см на месец.',
+        'About 100,000 hairs grow on the head, each one roughly 1 cm a month.'
+      )
+    },
+    {
+      id: 'nails',
+      latin: 'Ungues',
+      name: t('Нокти', 'Nails'),
+      desc: t(
+        'Твърди пластинки от кератин на върховете на пръстите. Растат от нокътната матрица под кожичката, а светлият полумесец (лунула) е видимата ѝ част.',
+        'Hard plates of keratin on the fingertips and toes. They grow from the nail matrix under the cuticle; the pale half-moon (lunula) is its visible part.'
+      ),
+      functions: L(
+        ['Пазят върховете на пръстите', 'Protect the fingertips'],
+        ['Помагат при хващане на малки предмети', 'Help pick up small objects'],
+        ['Подобряват чувствителността на върховете на пръстите', 'Improve fingertip sensitivity']
+      ),
+      fact: t(
+        'Ноктите на ръцете растат около 3 мм на месец – почти два пъти по-бързо от тези на краката.',
+        'Fingernails grow about 3 mm a month – nearly twice as fast as toenails.'
+      )
     }
   ],
   diseases: [
@@ -103,6 +139,29 @@ export default {
       causes: t('Гореща течност, огън, слънце, химикали, електричество.', 'Hot liquid, fire, sun, chemicals, electricity.'),
       prevention: t('Внимание в кухнята, слънцезащита, безопасно съхранение на химикали.', 'Care in the kitchen, sun protection, safe storage of chemicals.'),
       treatment: t('Охлаждане с хладка течаща вода 20 минути, стерилна превръзка; при големи изгаряния – 112.', 'Cool under lukewarm running water for 20 minutes, cover with a sterile dressing; call 112 for large burns.')
+    },
+    {
+      id: 'alopecia',
+      name: t('Алопеция (косопад)', 'Alopecia (hair loss)'),
+      parts: ['hair', 'skin'],
+      desc: t(
+        'Загуба на коса – на петна (алопеция ареата, автоимунна), постепенно изтъняване (андрогенна) или временно след стрес и болест.',
+        'Hair loss – in patches (alopecia areata, autoimmune), gradual thinning (androgenetic) or temporarily after stress or illness.'
+      ),
+      symptoms: L(['Кръгли участъци без коса', 'Round bald patches'], ['Изтъняване на темето или челото', 'Thinning at the crown or hairline'], ['Обилен косопад при миене', 'Heavy shedding when washing']),
+      causes: t('Наследственост, хормони, автоимунни процеси, стрес, недостиг на желязо, щитовидни заболявания.', 'Heredity, hormones, autoimmune processes, stress, iron deficiency, thyroid disease.'),
+      prevention: t('Балансирано хранене, внимание с тесни прически и агресивни процедури, лечение на причината.', 'Balanced diet, care with tight hairstyles and harsh treatments, treating the cause.'),
+      treatment: t('Зависи от вида: локални средства, кортикостероиди, лечение на недостига на желязо или на хормоналния проблем.', 'Depends on the type: topical treatments, corticosteroids, correcting iron deficiency or the hormonal problem.')
+    },
+    {
+      id: 'onychomycosis',
+      name: t('Гъбична инфекция на ноктите', 'Fungal nail infection'),
+      parts: ['nails'],
+      desc: t('Инфекция на нокътната плочка с гъбички, по-често на краката.', 'A fungal infection of the nail plate, more common on the toes.'),
+      symptoms: L(['Пожълтяване или побеляване на нокътя', 'Yellow or white discoloration'], ['Удебелен, ронлив нокът', 'Thick, crumbly nail'], ['Отделяне на нокътя от ложето', 'Nail lifting from its bed']),
+      causes: t('Влажна среда, обществени басейни и съблекални, тесни обувки, диабет.', 'Damp conditions, public pools and changing rooms, tight shoes, diabetes.'),
+      prevention: t('Сухи крака, чехли на обществени места, лични кърпи и ножички.', 'Dry feet, flip-flops in public places, your own towel and nail clippers.'),
+      treatment: t('Противогъбични лакове или таблетки по лекарско предписание; лечението продължава месеци.', 'Antifungal lacquers or tablets prescribed by a doctor; treatment takes months.')
     }
   ]
 }

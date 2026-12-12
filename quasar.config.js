@@ -33,8 +33,7 @@ export default defineConfig((ctx) => {
         boot: r('./src/boot'),
         assets: r('./src/assets')
       },
-      // в хъба: gamebookhub.com/systemhuman/ (vercel.json пренасочва /systemhuman/… и на собствения адрес)
-      publicPath: preview ? './' : '/systemhuman/',
+      publicPath: preview ? './' : '/',
       extendViteConf(viteConf) {
         viteConf.build = viteConf.build || {}
         viteConf.build.chunkSizeWarningLimit = 1200
@@ -56,6 +55,17 @@ export default defineConfig((ctx) => {
       plugins: ['Notify', 'Dialog', 'LocalStorage', 'Dark', 'Screen']
     },
 
-    animations: []
+    animations: [],
+
+    // `npm run build` produces the installable, offline-capable PWA (dist/pwa)
+    pwa: {
+      workboxMode: 'GenerateSW',
+      injectPwaMetaTags: true,
+      extendGenerateSWOptions(cfg) {
+        cfg.cleanupOutdatedCaches = true
+        cfg.maximumFileSizeToCacheInBytes = 3 * 1024 * 1024
+        cfg.navigateFallbackDenylist = [/^\/api\//]
+      }
+    }
   }
 })

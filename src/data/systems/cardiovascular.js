@@ -194,6 +194,16 @@ export default {
       causes: t('Наследственост, продължително стоене, бременност, наднормено тегло.', 'Heredity, prolonged standing, pregnancy, excess weight.'),
       prevention: t('Движение, повдигане на краката, компресивни чорапи.', 'Movement, elevating the legs, compression stockings.'),
       treatment: t('Компресия, склеротерапия, лазерно или оперативно лечение.', 'Compression, sclerotherapy, laser or surgical treatment.')
+    },
+    {
+      id: 'anemia',
+      name: t('Анемия (малокръвие)', 'Anaemia'),
+      parts: ['arteries', 'veins', 'heart'],
+      desc: t('Намалено количество хемоглобин или червени кръвни клетки, затова тъканите получават по-малко кислород. Най-честата форма е желязодефицитната.', 'A low amount of haemoglobin or red blood cells, so tissues get less oxygen. Iron deficiency is the most common cause.'),
+      symptoms: L(['Умора и слабост', 'Tiredness and weakness'], ['Бледа кожа', 'Pale skin'], ['Задух и сърцебиене при усилие', 'Breathlessness and palpitations on effort'], ['Студени ръце и крака', 'Cold hands and feet']),
+      causes: t('Недостиг на желязо, витамин B12 или фолиева киселина, загуба на кръв, хронични заболявания, наследствени форми.', 'Lack of iron, vitamin B12 or folate, blood loss, chronic diseases, inherited forms.'),
+      prevention: t('Храни, богати на желязо (месо, бобови, зелени листни зеленчуци), заедно с витамин C.', 'Iron-rich foods (meat, pulses, leafy greens) together with vitamin C.'),
+      treatment: t('Лечение на причината, добавки с желязо или витамини по лекарско предписание.', 'Treating the cause, iron or vitamin supplements as prescribed.')
     }
   ]
 }

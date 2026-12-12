@@ -15,7 +15,7 @@
 
         <div class="app-header__actions">
           <q-btn flat round dense :icon="'sym_r_search'" :aria-label="$t('nav.search')" @click="searchOpen = true">
-            <q-tooltip v-if="$q.screen.gt.sm">{{ $t('nav.search') }}</q-tooltip>
+            <q-tooltip v-if="$q.screen.gt.sm">{{ $t('nav.search') }} ( / )</q-tooltip>
           </q-btn>
           <button class="lang-toggle" type="button" :aria-label="$t('common.language')" @click="settings.toggleLocale()">
             <span :class="{ on: settings.locale === 'bg' }">БГ</span>
@@ -41,15 +41,19 @@
     </q-page-container>
 
     <SearchDialog v-model="searchOpen" />
+    <BadgeWatcher />
   </q-layout>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { useQuasar } from 'quasar'
+import { useI18n } from 'vue-i18n'
 import { useSettingsStore } from 'stores/settings'
 import BrandMark from 'components/BrandMark.vue'
 import SearchDialog from 'components/SearchDialog.vue'
+import BadgeWatcher from 'components/BadgeWatcher.vue'
 
 defineOptions({ name: 'MainLayout' })
 
@@ -62,9 +66,41 @@ const nav = [
   { to: '/', label: 'nav.home', icon: 'sym_r_home', exact: true },
   { to: '/explore', label: 'nav.explore', icon: 'sym_r_accessibility_new' },
   { to: '/diseases', label: 'nav.diseases', icon: 'sym_r_stethoscope' },
-  { to: '/quiz', label: 'nav.quiz', icon: 'sym_r_quiz' }
+  { to: '/quiz', label: 'nav.quiz', icon: 'sym_r_quiz', also: ['/cards'] },
+  { to: '/glossary', label: 'nav.glossary', icon: 'sym_r_menu_book' }
 ]
-const isActive = (n) => (n.exact ? route.path === n.to : route.path.startsWith(n.to))
+const isActive = (n) => (n.exact ? route.path === n.to : [n.to, ...(n.also || [])].some((p) => route.path.startsWith(p)))
+
+// "/" or Ctrl/⌘+K opens search from anywhere
+function onKey(e) {
+  const tag = e.target?.tagName
+  const typing = tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable
+  if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+    e.preventDefault()
+    searchOpen.value = true
+  }
+}
+window.addEventListener('keydown', onKey)
+
+// service worker (PWA) notifications
+const $q = useQuasar()
+const { t } = useI18n()
+const onUpdated = () =>
+  $q.notify({
+    message: t('pwa.updated'),
+    icon: 'sym_r_refresh',
+    timeout: 0,
+    actions: [{ label: t('pwa.reload'), color: 'white', noCaps: true, handler: () => location.reload() }, { icon: 'sym_r_close', color: 'white', round: true }]
+  })
+const onOffline = () => $q.notify({ message: t('pwa.offline'), icon: 'sym_r_cloud_off', color: 'grey-8' })
+window.addEventListener('sh:sw-updated', onUpdated)
+window.addEventListener('sh:offline', onOffline)
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  window.removeEventListener('sh:sw-updated', onUpdated)
+  window.removeEventListener('sh:offline', onOffline)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -157,7 +193,7 @@ const isActive = (n) => (n.exact ? route.path === n.to : route.path.startsWith(n
 }
 .tabbar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   height: var(--footer-h);
   padding-bottom: env(safe-area-inset-bottom);
   box-sizing: content-box;

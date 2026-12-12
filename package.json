@@ -8,14 +8,16 @@
   "type": "module",
   "scripts": {
     "dev": "quasar dev",
-    "build": "quasar build",
+    "build": "quasar build -m pwa",
     "preview": "node scripts/serve.mjs",
     "validate": "node scripts/validate-data.mjs",
     "lint": "eslint \"./src/**/*.{js,vue}\"",
     "format": "prettier --write \"**/*.{js,vue,scss,html,md,json}\" --ignore-path .gitignore",
-    "postinstall": "quasar prepare",
+    "postinstall": "npm --prefix src-pwa install --no-audit --no-fund && quasar prepare",
     "build:preview": "PREVIEW_BUILD=1 quasar build",
-    "icons": "node scripts/gen-icons.mjs"
+    "icons": "node scripts/gen-icons.mjs",
+    "test": "vitest run",
+    "build:spa": "quasar build"
   },
   "dependencies": {
     "@fontsource-variable/onest": "^5.3.2",
@@ -36,7 +38,8 @@
     "globals": "^16.5.0",
     "postcss": "^8.5.0",
     "prettier": "^3.6.0",
-    "sass-embedded": "^1.109.0"
+    "sass-embedded": "^1.109.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=20.19.0",

@@ -130,6 +130,16 @@ export default {
       causes: t('Шум (слушалки, концерти), възраст, инфекции, ушна кал.', 'Noise (headphones, concerts), age, infections, earwax.'),
       prevention: t('Правило 60/60: до 60% сила и до 60 минути със слушалки; тапи при силен шум.', 'The 60/60 rule: up to 60% volume for up to 60 minutes with headphones; earplugs in loud places.'),
       treatment: t('Слухови апарати, кохлеарни импланти, лечение на причината.', 'Hearing aids, cochlear implants, treating the cause.')
+    },
+    {
+      id: 'otitis',
+      name: t('Отит (възпаление на средното ухо)', 'Otitis media (middle ear infection)'),
+      parts: ['ears'],
+      desc: t('Възпаление зад тъпанчето, често след хрема. Особено често при малки деца, защото евстахиевата им тръба е къса.', 'Inflammation behind the eardrum, often after a cold. Especially common in young children because their Eustachian tube is short.'),
+      symptoms: L(['Болка в ухото', 'Earache'], ['Температура', 'Fever'], ['Намален слух', 'Reduced hearing'], ['Изтичане от ухото при пробиване на тъпанчето', 'Discharge if the eardrum perforates']),
+      causes: t('Вируси и бактерии от носа и гърлото, които достигат средното ухо.', 'Viruses and bacteria from the nose and throat reaching the middle ear.'),
+      prevention: t('Ваксини, без тютюнев дим около децата, лечение на хремата.', 'Vaccinations, no tobacco smoke around children, treating colds.'),
+      treatment: t('Обезболяващи; антибиотик, ако лекарят прецени.', 'Pain relief; antibiotics if the doctor decides they are needed.')
     }
   ]
 }

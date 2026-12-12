@@ -1,10 +1,10 @@
 // Minimal static server with SPA fallback for previewing the production build.
-// Usage: npm run preview  (after npm run build)
+// Usage: npm run preview  (after npm run build; DIST=spa for the SPA build)
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { extname, join, normalize } from 'node:path'
 
-const root = join(process.cwd(), 'dist', 'spa')
+const root = join(process.cwd(), 'dist', process.env.DIST || 'pwa')
 const port = Number(process.env.PORT || 4173)
 const types = {
   '.html': 'text/html; charset=utf-8',

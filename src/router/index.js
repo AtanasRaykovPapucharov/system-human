@@ -10,7 +10,11 @@ export default defineRouter(function () {
       : createWebHashHistory
 
   return createRouter({
-    scrollBehavior: (to, from, saved) => saved || (to.path === from.path ? false : { left: 0, top: 0 }),
+    scrollBehavior: (to, from, saved) => {
+      if (saved) return saved
+      if (to.hash) return new Promise((resolve) => setTimeout(() => resolve({ el: to.hash, top: 80, behavior: 'smooth' }), 350))
+      return to.path === from.path ? false : { left: 0, top: 0 }
+    },
     routes,
     history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE)
   })

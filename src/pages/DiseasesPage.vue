@@ -169,7 +169,7 @@ function open(d) {
     text-align: left;
     cursor: pointer;
     &:hover .dis__name {
-      color: var(--c);
+      color: var(--c-ink, var(--c));
     }
   }
   &__sys {

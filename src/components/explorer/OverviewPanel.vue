@@ -2,7 +2,7 @@
   <div class="ov">
     <template v-if="system">
       <header class="ov__head">
-        <q-icon :name="system.icon" size="28px" :style="{ color: system.color }" />
+        <q-icon :name="system.icon" size="28px" :style="{ '--c': system.color, color: 'var(--c-ink, var(--c))' }" />
         <div>
           <h2 class="t-h2">{{ tx(system.name) }}</h2>
           <p class="t-small t-muted q-ma-none">{{ tx(system.tagline) }}</p>
@@ -11,7 +11,7 @@
       <p class="t-body ov__text">{{ tx(system.overview) }}</p>
       <dl class="ov__stats">
         <div v-for="(s, i) in system.stats" :key="i" class="ov__stat">
-          <dt class="ov__stat-v" :style="{ color: system.color }">{{ tx(s.value) }}</dt>
+          <dt class="ov__stat-v" :style="{ '--c': system.color, color: 'var(--c-ink, var(--c))' }">{{ tx(s.value) }}</dt>
           <dd class="t-small t-muted">{{ tx(s.label) }}</dd>
         </div>
       </dl>
@@ -19,7 +19,7 @@
         <h3 class="t-h3">{{ $t('common.parts') }}</h3>
         <span class="t-small t-muted">{{ studiedCount }}/{{ visibleParts.length }} · {{ $t('common.studied').toLowerCase() }}</span>
       </div>
-      <q-linear-progress :value="studiedCount / Math.max(1, visibleParts.length)" rounded size="4px" :style="{ color: system.color }" track-color="transparent" class="q-mb-sm" />
+      <q-linear-progress :value="studiedCount / Math.max(1, visibleParts.length)" rounded size="4px" :style="{ '--c': system.color, color: 'var(--c-ink, var(--c))' }" track-color="transparent" class="q-mb-sm" />
       <ul class="ov__parts">
         <li v-for="p in visibleParts" :key="p.id">
           <button class="ov__part" type="button" @click="emit('select', p.id)" @mouseenter="emit('hover', p.id)" @mouseleave="emit('hover', null)">
@@ -42,12 +42,12 @@
       <ul class="ov__systems">
         <li v-for="s in systems" :key="s.id">
           <button class="ov__sys" type="button" :style="{ '--c': s.color }" @click="emit('system', s.id)">
-            <q-icon :name="s.icon" size="22px" :style="{ color: s.color }" />
+            <q-icon :name="s.icon" size="22px" :style="{ '--c': s.color, color: 'var(--c-ink, var(--c))' }" />
             <span class="ov__sys-text">
               <span class="ov__part-name">{{ tx(s.name) }}</span>
               <span class="t-small t-muted">{{ tx(s.tagline) }}</span>
             </span>
-            <q-circular-progress :value="progress.systemProgress(s.id) * 100" size="26px" :thickness="0.22" :style="{ color: s.color }" track-color="grey-8" />
+            <q-circular-progress :value="progress.systemProgress(s.id) * 100" size="26px" :thickness="0.22" :style="{ '--c': s.color, color: 'var(--c-ink, var(--c))' }" track-color="grey-8" />
           </button>
         </li>
       </ul>

@@ -16,7 +16,10 @@
 
     <article v-else>
       <q-btn flat dense no-caps icon="sym_r_arrow_back" :label="$t('modes.diseases')" class="dp__back" @click="explorer.selectDisease(null)" />
-      <h2 class="t-h2 q-mt-sm">{{ tx(disease.name) }}</h2>
+      <div class="dp__title">
+        <h2 class="t-h2 q-mt-sm">{{ tx(disease.name) }}</h2>
+        <ReadAloud :text="readText" :watch-key="disease.id" />
+      </div>
       <p class="t-body q-mt-sm">{{ tx(disease.desc) }}</p>
 
       <h3 class="t-h3 dp__h">{{ $t('explorer.affected') }}</h3>
@@ -59,6 +62,8 @@ import { partsById, diseasesById } from 'src/data'
 import { useExplorerStore } from 'stores/explorer'
 import { useProgressStore } from 'stores/progress'
 import { useTx } from 'src/composables/useTx'
+import { useI18n } from 'vue-i18n'
+import ReadAloud from 'components/ReadAloud.vue'
 
 defineProps({ system: { type: Object, required: true } })
 const emit = defineEmits(['part'])
@@ -66,6 +71,18 @@ const explorer = useExplorerStore()
 const progress = useProgressStore()
 const { tx } = useTx()
 const disease = computed(() => diseasesById[explorer.diseaseId] || null)
+const { t } = useI18n()
+function readText() {
+  const d = disease.value
+  return [
+    tx(d.name),
+    tx(d.desc),
+    t('explorer.symptoms') + ': ' + d.symptoms.map(tx).join(', '),
+    t('explorer.causes') + ': ' + tx(d.causes),
+    t('explorer.prevention') + ': ' + tx(d.prevention),
+    t('explorer.treatment') + ': ' + tx(d.treatment)
+  ].join('. ')
+}
 watch(
   () => explorer.diseaseId,
   (id) => progress.markDisease(id),
@@ -104,6 +121,12 @@ watch(
   }
   &__name {
     font-weight: 600;
+  }
+  &__title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
   }
   &__back {
     color: var(--muted);

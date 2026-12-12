@@ -47,6 +47,12 @@ body.body--light {
   --q-primary: #1f6fb2;
 }
 
+// In the light theme pale system colours (bone, skin) are darkened when used
+// for text and icons; backgrounds and borders keep the original colour.
+body.body--light * {
+  --c-ink: color-mix(in srgb, var(--c, #1f6fb2) 58%, #0c1a2c);
+}
+
 html,
 body {
   background: var(--bg);

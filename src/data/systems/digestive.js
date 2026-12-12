@@ -247,6 +247,16 @@ export default {
       causes: t('Възраст, наследственост, много червено и преработено месо, малко фибри, тютюн.', 'Age, heredity, a lot of red and processed meat, low fibre, smoking.'),
       prevention: t('Скрининг (колоноскопия, тест за кръв в изпражненията), фибри, движение.', 'Screening (colonoscopy, stool blood test), fibre, exercise.'),
       treatment: t('Операция, химиотерапия, лъчетерапия.', 'Surgery, chemotherapy, radiotherapy.')
+    },
+    {
+      id: 'celiac',
+      name: t('Цьолиакия', 'Coeliac disease'),
+      parts: ['small_intestine'],
+      desc: t('Автоимунна непоносимост към глутен (белтък в пшеницата, ечемика и ръжта), при която се увреждат въсите на тънкото черво.', 'An autoimmune reaction to gluten (a protein in wheat, barley and rye) that damages the villi of the small intestine.'),
+      symptoms: L(['Подуване и болки в корема', 'Bloating and tummy pain'], ['Диария', 'Diarrhoea'], ['Умора, анемия', 'Tiredness, anaemia'], ['Изоставане в растежа при деца', 'Poor growth in children']),
+      causes: t('Генетична предразположеност и прием на глутен.', 'Genetic susceptibility combined with eating gluten.'),
+      prevention: t('Не може да се предотврати, но ранната диагноза предпазва от усложнения.', 'It cannot be prevented, but early diagnosis prevents complications.'),
+      treatment: t('Доживотна безглутенова диета – въсите се възстановяват.', 'A lifelong gluten-free diet – the villi recover.')
     }
   ]
 }

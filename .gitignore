@@ -16,3 +16,4 @@ yarn-error.log*
 *.sln
 .env
 .env.local
+/src-pwa/node_modules

@@ -59,6 +59,18 @@
       </ol>
     </section>
 
+    <section class="block fact-block" aria-live="polite">
+      <div class="fact" :style="{ '--c': factSystem.color }">
+        <h2 class="t-h2 fact__title">{{ $t('home.factTitle') }}</h2>
+        <p class="fact__text">{{ tx(factPart.fact) }}</p>
+        <div class="fact__foot">
+          <span class="t-small t-muted fact__src"><span class="sys-dot" :style="{ '--c': factSystem.color }" />{{ tx(factPart.name) }}</span>
+          <q-btn flat no-caps icon="sym_r_shuffle" :label="$t('home.factNext')" class="fact__btn" @click="nextFact" />
+          <q-btn flat no-caps icon="sym_r_accessibility_new" :label="$t('home.factOpen')" class="fact__btn" :to="`/explore/${factPart.home}/${factPart.id}`" />
+        </div>
+      </div>
+    </section>
+
     <section class="block modes-block">
       <h2 class="t-h1">{{ $t('home.howTitle') }}</h2>
       <div class="modes-grid">
@@ -86,6 +98,31 @@
       </template>
     </section>
 
+    <section id="badges" class="block badges-block">
+      <div class="progress-block__head">
+        <h2 class="t-h1">{{ $t('badges.title') }}</h2>
+        <span class="t-body t-muted">{{ unlockedCount }} / {{ allBadges.length }}</span>
+      </div>
+      <ul class="badges">
+        <li v-for="b in badges" :key="b.id" class="badge" :class="{ on: progress.badges[b.id] }">
+          <span class="badge__icon"><q-icon :name="b.icon" size="26px" /></span>
+          <span class="badge__text">
+            <b>{{ tx(b.name) }}</b>
+            <span class="t-small t-muted">{{ tx(b.hint) }}</span>
+          </span>
+        </li>
+      </ul>
+      <h3 class="t-h3 q-mt-lg q-mb-sm">{{ $t('badges.systems') }}</h3>
+      <ul class="sys-badges">
+        <li v-for="b in systemBadges" :key="b.id" :style="{ '--c': b.color }" :class="{ on: progress.badges[b.id] }">
+          <router-link :to="`/explore/${b.id.slice(7)}`" class="sys-badge" :title="tx(b.hint)">
+            <q-icon :name="b.icon" size="22px" />
+            <span class="t-small">{{ tx(b.name) }}</span>
+          </router-link>
+        </li>
+      </ul>
+    </section>
+
     <footer class="home-foot t-small t-muted">
       <span>{{ $t('app.name') }} · {{ $t('app.altName') }}</span>
       <router-link to="/about">{{ $t('nav.about') }}</router-link>
@@ -99,11 +136,12 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
-import { systems, partsById, allDiseases } from 'src/data'
+import { systems, systemsById, partsById, allDiseases } from 'src/data'
 import { useSettingsStore } from 'stores/settings'
 import { useProgressStore } from 'stores/progress'
 import { useTx } from 'src/composables/useTx'
 import AnatomyViewer from 'components/AnatomyViewer.vue'
+import { badges, systemBadges, allBadges } from 'src/data/badges'
 
 defineOptions({ name: 'HomePage' })
 
@@ -115,6 +153,16 @@ const settings = useSettingsStore()
 const progress = useProgressStore()
 
 const partCount = Object.keys(partsById).length
+const unlockedCount = computed(() => allBadges.filter((b) => progress.badges[b.id]).length)
+const partIds = Object.keys(partsById)
+const factId = ref(partIds[Math.floor(Math.random() * partIds.length)])
+const factPart = computed(() => partsById[factId.value])
+const factSystem = computed(() => systemsById[factPart.value.home])
+function nextFact() {
+  let next = factId.value
+  while (next === factId.value) next = partIds[Math.floor(Math.random() * partIds.length)]
+  factId.value = next
+}
 const titleWords = computed(() => t('home.title').split(' '))
 const how = computed(() => tm('home.how').map((m) => ({ title: rt(m.title), text: rt(m.text) })))
 const modeIcons = ['sym_r_touch_app', 'sym_r_play_circle', 'sym_r_coronavirus', 'sym_r_target']
@@ -299,12 +347,12 @@ function confirmReset() {
     color: var(--ink);
     text-decoration: none;
     &:hover .toc__name {
-      color: var(--c);
+      color: var(--c-ink, var(--c));
     }
   }
   &__icon {
     grid-area: icon;
-    color: var(--c);
+    color: var(--c-ink, var(--c));
     align-self: start;
     margin-top: 2px;
   }
@@ -335,6 +383,40 @@ function confirmReset() {
 @media (max-width: 760px) {
   .toc {
     grid-template-columns: 1fr;
+  }
+}
+
+.fact {
+  position: relative;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--c) 9%, var(--bg-2));
+  border: 1px solid color-mix(in srgb, var(--c) 28%, transparent);
+  transition: background 0.5s var(--ease), border-color 0.5s var(--ease);
+  &__title {
+    color: var(--c-ink, var(--c));
+    margin-bottom: 14px;
+  }
+  &__text {
+    font: 500 clamp(1.125rem, 1rem + 0.8vw, 1.5rem) / 1.45 var(--font-body);
+    max-width: 52ch;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  &__src {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto;
+  }
+  &__btn {
+    color: var(--ink);
   }
 }
 
@@ -383,6 +465,84 @@ function confirmReset() {
     }
   }
 }
+.badges {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.badge {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--radius-m);
+  border: 1px dashed var(--line-strong);
+  opacity: 0.55;
+  &__icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--bg-2);
+    color: var(--muted);
+  }
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  &.on {
+    opacity: 1;
+    border-style: solid;
+    border-color: color-mix(in srgb, #ffc857 45%, transparent);
+    background: color-mix(in srgb, #ffc857 8%, var(--surface));
+    .badge__icon {
+      background: #ffc857;
+      color: #0c1a2c;
+    }
+  }
+}
+.sys-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  li {
+    opacity: 0.5;
+    &.on {
+      opacity: 1;
+    }
+  }
+}
+.sys-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--line-strong);
+  color: var(--ink);
+  text-decoration: none;
+  .q-icon {
+    color: var(--muted);
+  }
+  li.on & {
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--c) 60%, transparent);
+    background: color-mix(in srgb, var(--c) 14%, var(--surface));
+    .q-icon {
+      color: var(--c-ink, var(--c));
+    }
+  }
+}
+
 .home-foot {
   max-width: 1240px;
   margin: 72px auto 0;
@@ -396,7 +556,85 @@ function confirmReset() {
   }
 }
 @media (min-width: 1024px) {
-  .home-foot {
+  .badges {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.badge {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--radius-m);
+  border: 1px dashed var(--line-strong);
+  opacity: 0.55;
+  &__icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--bg-2);
+    color: var(--muted);
+  }
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  &.on {
+    opacity: 1;
+    border-style: solid;
+    border-color: color-mix(in srgb, #ffc857 45%, transparent);
+    background: color-mix(in srgb, #ffc857 8%, var(--surface));
+    .badge__icon {
+      background: #ffc857;
+      color: #0c1a2c;
+    }
+  }
+}
+.sys-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  li {
+    opacity: 0.5;
+    &.on {
+      opacity: 1;
+    }
+  }
+}
+.sys-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--line-strong);
+  color: var(--ink);
+  text-decoration: none;
+  .q-icon {
+    color: var(--muted);
+  }
+  li.on & {
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--c) 60%, transparent);
+    background: color-mix(in srgb, var(--c) 14%, var(--surface));
+    .q-icon {
+      color: var(--c-ink, var(--c));
+    }
+  }
+}
+
+.home-foot {
     padding-bottom: 32px;
   }
 }

@@ -12,7 +12,7 @@
 
     <ProcessPanel v-else-if="explorer.mode === 'process'" :system="system" />
     <DiseasePanel v-else-if="explorer.mode === 'diseases'" :system="system" @part="emit('select', $event)" />
-    <FindQuizPanel v-else-if="explorer.mode === 'quiz'" :system="system" />
+    <FindQuizPanel v-else-if="explorer.mode === 'quiz'" :system="system" @skip="emit('skip')" />
   </div>
 </template>
 
@@ -27,7 +27,7 @@ import ProcessPanel from './ProcessPanel.vue'
 import DiseasePanel from './DiseasePanel.vue'
 import FindQuizPanel from './FindQuizPanel.vue'
 
-const emit = defineEmits(['focus', 'select', 'system', 'step'])
+const emit = defineEmits(['focus', 'select', 'system', 'step', 'skip'])
 const explorer = useExplorerStore()
 const system = computed(() => explorer.system)
 const part = computed(() => explorer.selectedPart)

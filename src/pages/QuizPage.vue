@@ -2,6 +2,7 @@
   <q-page class="page-pad quiz">
     <!-- topic picker -->
     <template v-if="stage === 'pick'">
+      <StudyTabs />
       <header class="quiz__head">
         <h1 class="t-h1">{{ $t('quiz.title') }}</h1>
         <p class="t-body t-muted measure">{{ $t('quiz.lead') }}</p>
@@ -91,6 +92,7 @@ import { useProgressStore } from 'stores/progress'
 import { useSettingsStore } from 'stores/settings'
 import { useTx } from 'src/composables/useTx'
 import { generateQuiz } from 'src/composables/quizGenerator'
+import StudyTabs from 'components/StudyTabs.vue'
 
 defineOptions({ name: 'QuizPage' })
 
@@ -186,7 +188,7 @@ function next() {
   transition: border-color 0.2s var(--ease);
   .q-icon {
     grid-area: icon;
-    color: var(--c);
+    color: var(--c-ink, var(--c));
   }
   &__name {
     grid-area: name;
@@ -194,7 +196,7 @@ function next() {
   }
   &__best {
     grid-area: best;
-    color: var(--c);
+    color: var(--c-ink, var(--c));
     font-weight: 600;
   }
   &:hover {
