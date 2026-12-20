@@ -1,5 +1,6 @@
 <template>
   <q-page class="page-pad dis">
+    <StudyTabs />
     <header class="dis__head">
       <h1 class="t-h1">{{ $t('diseases.title') }}</h1>
       <p class="t-body t-muted measure">{{ $t('diseases.lead') }}</p>
@@ -72,6 +73,7 @@ import { useRoute } from 'vue-router'
 import { systems, systemsById, partsById, allDiseases } from 'src/data'
 import { useProgressStore } from 'stores/progress'
 import { useTx } from 'src/composables/useTx'
+import StudyTabs from 'components/StudyTabs.vue'
 
 defineOptions({ name: 'DiseasesPage' })
 

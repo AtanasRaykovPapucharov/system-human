@@ -1,5 +1,6 @@
 <template>
   <q-page class="page-pad gl">
+    <StudyTabs />
     <header class="gl__head">
       <h1 class="t-h1">{{ $t('glossary.title') }}</h1>
       <p class="t-body t-muted measure">{{ $t('glossary.lead', { n: entries.length }) }}</p>
@@ -48,6 +49,7 @@ import { computed, ref } from 'vue'
 import { systems, systemsById, partsById } from 'src/data'
 import { useProgressStore } from 'stores/progress'
 import { useTx } from 'src/composables/useTx'
+import StudyTabs from 'components/StudyTabs.vue'
 
 defineOptions({ name: 'GlossaryPage' })
 

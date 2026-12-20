@@ -15,6 +15,12 @@
           <span class="t-small t-muted">{{ $t('quiz.questions', { n: 10 }) }}</span>
           <span v-if="progress.quizBest.all" class="topic__best t-small">{{ $t('quiz.best', { pct: progress.quizBest.all }) }}</span>
         </button>
+        <button class="topic topic--physics" type="button" style="--c: #ffd166" @click="start('physics')">
+          <q-icon name="sym_r_radiology" size="26px" />
+          <span class="topic__name">{{ $t('quiz.physics') }}</span>
+          <span class="t-small t-muted">{{ $t('quiz.physicsText') }}</span>
+          <span v-if="progress.quizBest.physics" class="topic__best t-small">{{ $t('quiz.best', { pct: progress.quizBest.physics }) }}</span>
+        </button>
         <button v-for="s in systems" :key="s.id" class="topic" type="button" :style="{ '--c': s.color }" @click="start(s.id)">
           <q-icon :name="s.icon" size="26px" />
           <span class="topic__name">{{ tx(s.name) }}</span>
@@ -78,20 +84,22 @@
       <div class="result__actions">
         <q-btn unelevated no-caps color="primary" icon="sym_r_replay" :label="$t('quiz.again')" @click="start(topic)" />
         <q-btn outline no-caps :label="$t('quiz.chooseSystem')" class="quiz__btn" @click="stage = 'pick'" />
-        <q-btn flat no-caps :label="$t('quiz.toAtlas')" :to="topic === 'all' ? '/explore' : `/explore/${topic}`" />
+        <q-btn flat no-caps :label="topic === 'physics' ? $t('nav.imaging') : $t('quiz.toAtlas')" :to="topic === 'physics' ? '/imaging' : topic === 'all' ? '/explore' : `/explore/${topic}`" />
       </div>
     </section>
   </q-page>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { systems, systemsById, partsById } from 'src/data'
 import { useProgressStore } from 'stores/progress'
 import { useSettingsStore } from 'stores/settings'
+import { useGameStore, XP } from 'stores/game'
 import { useTx } from 'src/composables/useTx'
-import { generateQuiz } from 'src/composables/quizGenerator'
+import { generateQuiz, generatePhysicsQuiz } from 'src/composables/quizGenerator'
+import { useRoute } from 'vue-router'
 import StudyTabs from 'components/StudyTabs.vue'
 
 defineOptions({ name: 'QuizPage' })
@@ -100,6 +108,7 @@ const { t } = useI18n()
 const { tx, locale } = useTx()
 const progress = useProgressStore()
 const settings = useSettingsStore()
+const game = useGameStore()
 
 const stage = ref('pick')
 const topic = ref('all')
@@ -110,7 +119,11 @@ const score = ref(0)
 
 const current = computed(() => questions.value[i.value])
 const color = computed(() => systemsById[topic.value]?.color || 'var(--accent)')
-const topicName = computed(() => (topic.value === 'all' ? t('quiz.allSystems') : tx(systemsById[topic.value].name)))
+const topicName = computed(() => (topic.value === 'all' ? t('quiz.allSystems') : topic.value === 'physics' ? t('quiz.physics') : tx(systemsById[topic.value].name)))
+const route = useRoute()
+onMounted(() => {
+  if (route.query.topic === 'physics' || systemsById[route.query.topic] || route.query.topic === 'all') start(String(route.query.topic))
+})
 const pct = computed(() => Math.round((score.value / Math.max(1, questions.value.length)) * 100))
 const partHome = computed(() => (current.value?.partId ? partsById[current.value.partId].home : ''))
 const promptText = computed(() => {
@@ -121,7 +134,7 @@ const promptText = computed(() => {
 
 function start(id) {
   topic.value = id
-  questions.value = generateQuiz(id, 10, settings.sex)
+  questions.value = id === 'physics' ? generatePhysicsQuiz(10) : generateQuiz(id, 10, settings.sex)
   i.value = 0
   score.value = 0
   answer.value = null
@@ -130,7 +143,11 @@ function start(id) {
 function choose(id) {
   if (answer.value !== null) return
   answer.value = id
-  if (id === current.value.answer) score.value++
+  if (id === current.value.answer) {
+    score.value++
+    game.addXp(XP.quizCorrect, 'quizCorrect')
+    game.track('quizCorrect')
+  }
 }
 function next() {
   if (i.value + 1 < questions.value.length) {

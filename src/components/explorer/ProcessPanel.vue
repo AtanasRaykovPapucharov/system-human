@@ -27,10 +27,12 @@
 <script setup>
 import { computed, onBeforeUnmount, watch } from 'vue'
 import { useExplorerStore } from 'stores/explorer'
+import { useGameStore, XP } from 'stores/game'
 import { useTx } from 'src/composables/useTx'
 
 const props = defineProps({ system: { type: Object, required: true } })
 const explorer = useExplorerStore()
+const game = useGameStore()
 const { tx } = useTx()
 const steps = computed(() => props.system.process.steps)
 const DURATION = 6500
@@ -48,6 +50,17 @@ function go(d) {
   set(explorer.processStep + d)
 }
 watch(() => explorer.playing, schedule, { immediate: true })
+// watching a whole process counts once per system per day
+watch(
+  () => explorer.processStep,
+  (i) => {
+    if (i === steps.value.length - 1) {
+      const before = game.day.counts.process || 0
+      game.track('process', props.system.id)
+      if ((game.day.counts.process || 0) > before) game.addXp(XP.process, 'process')
+    }
+  }
+)
 watch(() => props.system.id, () => set(0))
 onBeforeUnmount(() => clearTimeout(timer))
 </script>

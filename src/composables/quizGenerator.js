@@ -1,4 +1,6 @@
-import { systems, systemsById, partsById, allDiseases, partVisibleForSex } from 'src/data'
+import { tests as allTests, testsById, cases, DOSE_SCALE } from 'src/data/clinical'
+import { PHYSICS_QUESTIONS } from 'src/data/physics'
+import { systems, systemsById, partsById, allDiseases, diseasesById, partVisibleForSex } from 'src/data'
 
 const shuffle = (a) => {
   const arr = [...a]
@@ -97,6 +99,76 @@ export function generateQuiz(systemId, count = 10, sex = 'female') {
     const q = pick(makers)()
     const key = q.kind + ':' + q.key
     if (seen.has(key) || q.options.length < 2) continue
+    seen.add(key)
+    out.push(q)
+  }
+  return out
+}
+
+// ── Medical physics / diagnostics quiz ───────────────────────
+
+export function generatePhysicsQuiz(count = 10) {
+  const imaging = allTests.filter((x) => x.kind === 'imaging')
+  const ion = imaging.filter((x) => x.ionizing)
+  const nonIon = imaging.filter((x) => !x.ionizing)
+  const asTest = (x) => ({ id: x.id, label: x.name })
+  const fmt = (v) => ({ bg: `${String(v).replace('.', ',')} mSv`, en: `${v} mSv` })
+  const makers = [
+    () => {
+      const right = pick(nonIon)
+      return { kind: 'nonIonizing', key: right.id, prompt: { key: 'quiz.q.nonIonizing', params: {} }, options: shuffle([right, ...shuffle(ion).slice(0, 3)]).map(asTest), answer: right.id, explain: right.principle }
+    },
+    () => {
+      const right = pick(ion)
+      return { kind: 'ionizing', key: right.id, prompt: { key: 'quiz.q.ionizing', params: {} }, options: shuffle([right, ...shuffle(nonIon), ...shuffle(allTests.filter((x) => x.kind === 'test')).slice(0, 1)].slice(0, 4)).map(asTest), answer: right.id, explain: right.principle }
+    },
+    () => {
+      const ids = Object.keys(cases)
+      const d = diseasesById[pick(ids)]
+      const right = testsById[pick(cases[d.id].tests)]
+      const wrong = shuffle(allTests.filter((x) => !cases[d.id].tests.includes(x.id))).slice(0, 3)
+      return { kind: 'firstTest', key: d.id, prompt: { key: 'quiz.q.firstTest', params: { disease: d.name } }, options: shuffle([right, ...wrong]).map(asTest), answer: right.id, explain: right.principle, partId: d.parts[0] }
+    },
+    () => {
+      const x = pick(allTests)
+      const sentence = { bg: x.principle.bg.split(/(?<=\.)\s/)[0], en: x.principle.en.split(/(?<=\.)\s/)[0] }
+      const opts = shuffle([x, ...shuffle(allTests.filter((o) => o.id !== x.id && o.kind === x.kind)).slice(0, 3)])
+      return { kind: 'principle', key: x.id, prompt: { key: 'quiz.q.principle', params: { text: sentence } }, options: opts.map(asTest), answer: x.id, explain: x.principle }
+    },
+    () => {
+      const rows = DOSE_SCALE.filter((d) => !d.ref)
+      const r = pick(rows)
+      const values = [...new Set(rows.map((d) => d.value))].filter((v) => v !== r.value)
+      const opts = shuffle([r.value, ...shuffle(values).slice(0, 3)])
+      return {
+        kind: 'dose',
+        key: r.id,
+        prompt: { key: 'quiz.q.dose', params: { exam: r.name } },
+        options: opts.map((v) => ({ id: String(v), label: fmt(v) })),
+        answer: String(r.value),
+        explain: { bg: `Естественият радиационен фон е около 3 mSv годишно.`, en: `Natural background radiation is about 3 mSv a year.` }
+      }
+    }
+  ]
+  // radiation physics bank: dosimetry, radiotherapy, CT, MRI, PET
+  makers.push(() => {
+    const i = Math.floor(Math.random() * PHYSICS_QUESTIONS.length)
+    const b = PHYSICS_QUESTIONS[i]
+    const opts = shuffle(b.o.map((label, k) => ({ id: `b${i}_${k}`, label })))
+    return { kind: 'bank', key: String(i), prompt: { key: 'quiz.q.raw', params: { text: b.q } }, options: opts, answer: `b${i}_${b.a}`, explain: b.e }
+  })
+  const bank = makers[makers.length - 1]
+  makers.push(bank, bank, bank) // the radiation-physics bank is the core of this quiz
+
+  const out = []
+  const seen = new Set()
+  let guard = 0
+  while (out.length < count && guard++ < count * 40) {
+    const q = pick(makers)()
+    const key = q.kind + ':' + q.key
+    if (seen.has(key) || new Set(q.options.map((o) => o.id)).size !== q.options.length) continue
+    // at most one question of each generated kind (the bank can repeat kinds)
+    if (q.kind !== 'bank' && out.some((x) => x.kind === q.kind)) continue
     seen.add(key)
     out.push(q)
   }

@@ -8,8 +8,9 @@
         </h1>
         <p class="hero__lead t-body measure">{{ $t('home.lead') }}</p>
         <div class="hero__cta">
-          <q-btn unelevated no-caps color="primary" size="lg" icon="sym_r_accessibility_new" :label="$t('home.ctaExplore')" to="/explore" class="hero__btn" />
-          <q-btn outline no-caps size="lg" icon="sym_r_quiz" :label="$t('home.ctaQuiz')" to="/quiz" class="hero__btn hero__btn--ghost" />
+          <q-btn v-if="settings.track === 'physics'" unelevated no-caps color="primary" size="lg" icon="sym_r_science" :label="$t('home.ctaLab')" to="/lab" class="hero__btn" />
+          <q-btn v-else unelevated no-caps color="primary" size="lg" icon="sym_r_emergency" :label="$t('home.ctaEr')" to="/er" class="hero__btn" />
+          <q-btn outline no-caps size="lg" icon="sym_r_accessibility_new" :label="$t('home.ctaExplore')" to="/explore" class="hero__btn hero__btn--ghost" />
         </div>
         <dl class="hero__facts">
           <div>
@@ -37,6 +38,45 @@
             <span class="t-small t-muted">{{ tx(current.tagline) }}</span>
           </span>
           <q-icon name="sym_r_arrow_outward" size="18px" />
+        </router-link>
+      </div>
+    </section>
+
+    <section class="block today">
+      <h2 class="t-h1">{{ greeting }}</h2>
+      <div class="today__grid">
+        <MissionsCard />
+        <div class="today__side">
+          <router-link to="/career" class="shiftcard">
+            <span class="shiftcard__ring" :style="{ '--p': game.levelProgress * 100 }"><span>{{ game.level }}</span></span>
+            <span class="shiftcard__text">
+              <b>{{ tx(game.rankName) }}</b>
+              <span class="t-small t-muted">{{ game.xpToNext ? $t('career.toNext', { xp: game.xpToNext }) : $t('career.maxLevel') }}</span>
+            </span>
+            <q-icon name="sym_r_chevron_right" size="22px" class="t-muted" />
+          </router-link>
+          <aside class="today__tip">
+            <q-icon name="sym_r_lightbulb" size="22px" />
+            <p class="q-ma-none">{{ tx(tipOfDay(game.day.key)) }}</p>
+          </aside>
+          <q-btn v-if="settings.track === 'physics'" unelevated no-caps color="primary" icon="sym_r_science" :label="$t('home.ctaLab')" to="/lab" class="today__btn" />
+          <q-btn v-else unelevated no-caps color="primary" icon="sym_r_door_open" :label="$t('home.ctaEr')" to="/er" class="today__btn" />
+        </div>
+      </div>
+    </section>
+
+    <section class="block labstrip">
+      <header class="block__head">
+        <h2 class="t-h1">{{ $t('lab.title') }}</h2>
+        <p class="t-body t-muted measure">{{ $t('lab.lead') }}</p>
+      </header>
+      <div class="labstrip__row">
+        <router-link v-for="s in SIMS" :key="s.id" :to="`/lab/${s.id}`" class="labtile" :style="{ '--c': s.color }">
+          <q-icon :name="s.icon" size="28px" class="labtile__icon" />
+          <b>{{ $t(`lab.sims.${s.id}.name`) }}</b>
+          <span class="labtile__stars">
+            <q-icon v-for="i in s.stars" :key="i" name="sym_r_star" size="14px" :class="{ on: i <= game.labStars(s.id) }" />
+          </span>
         </router-link>
       </div>
     </section>
@@ -82,47 +122,6 @@
       </div>
     </section>
 
-    <section class="block progress-block">
-      <div class="progress-block__head">
-        <h2 class="t-h1">{{ $t('home.progressTitle') }}</h2>
-        <q-btn v-if="progress.studied.size" flat no-caps dense icon="sym_r_restart_alt" :label="$t('home.resetProgress')" class="t-muted" @click="confirmReset" />
-      </div>
-      <p v-if="!progress.studied.size" class="t-body t-muted">{{ $t('home.progressEmpty') }}</p>
-      <template v-else>
-        <p class="t-body">{{ $t('home.progressStats', { n: progress.studied.size, total: partCount }) }}</p>
-        <div class="meter">
-          <span v-for="s in systems" :key="s.id" class="meter__seg" :style="{ '--c': s.color, flex: s.partIds.length }">
-            <i :style="{ width: progress.systemProgress(s.id) * 100 + '%' }" />
-          </span>
-        </div>
-      </template>
-    </section>
-
-    <section id="badges" class="block badges-block">
-      <div class="progress-block__head">
-        <h2 class="t-h1">{{ $t('badges.title') }}</h2>
-        <span class="t-body t-muted">{{ unlockedCount }} / {{ allBadges.length }}</span>
-      </div>
-      <ul class="badges">
-        <li v-for="b in badges" :key="b.id" class="badge" :class="{ on: progress.badges[b.id] }">
-          <span class="badge__icon"><q-icon :name="b.icon" size="26px" /></span>
-          <span class="badge__text">
-            <b>{{ tx(b.name) }}</b>
-            <span class="t-small t-muted">{{ tx(b.hint) }}</span>
-          </span>
-        </li>
-      </ul>
-      <h3 class="t-h3 q-mt-lg q-mb-sm">{{ $t('badges.systems') }}</h3>
-      <ul class="sys-badges">
-        <li v-for="b in systemBadges" :key="b.id" :style="{ '--c': b.color }" :class="{ on: progress.badges[b.id] }">
-          <router-link :to="`/explore/${b.id.slice(7)}`" class="sys-badge" :title="tx(b.hint)">
-            <q-icon :name="b.icon" size="22px" />
-            <span class="t-small">{{ tx(b.name) }}</span>
-          </router-link>
-        </li>
-      </ul>
-    </section>
-
     <footer class="home-foot t-small t-muted">
       <span>{{ $t('app.name') }} · {{ $t('app.altName') }}</span>
       <router-link to="/about">{{ $t('nav.about') }}</router-link>
@@ -135,25 +134,31 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { useQuasar } from 'quasar'
 import { systems, systemsById, partsById, allDiseases } from 'src/data'
 import { useSettingsStore } from 'stores/settings'
 import { useProgressStore } from 'stores/progress'
 import { useTx } from 'src/composables/useTx'
 import AnatomyViewer from 'components/AnatomyViewer.vue'
-import { badges, systemBadges, allBadges } from 'src/data/badges'
+import { SIMS } from 'pages/lab/sims'
+import MissionsCard from 'components/game/MissionsCard.vue'
+import { useGameStore } from 'stores/game'
+import { tipOfDay } from 'src/data/tips'
 
 defineOptions({ name: 'HomePage' })
 
 const { t, tm, rt } = useI18n()
 const { tx } = useTx()
-const $q = useQuasar()
 const router = useRouter()
 const settings = useSettingsStore()
 const progress = useProgressStore()
 
 const partCount = Object.keys(partsById).length
-const unlockedCount = computed(() => allBadges.filter((b) => progress.badges[b.id]).length)
+const game = useGameStore()
+const greeting = computed(() => {
+  const h = new Date().getHours()
+  const key = h < 11 ? 'home.morning' : h < 18 ? 'home.day' : 'home.evening'
+  return t(key, { name: settings.playerName ? t('career.dr', { name: settings.playerName }) : t('career.colleague') })
+})
 const partIds = Object.keys(partsById)
 const factId = ref(partIds[Math.floor(Math.random() * partIds.length)])
 const factPart = computed(() => partsById[factId.value])
@@ -165,7 +170,7 @@ function nextFact() {
 }
 const titleWords = computed(() => t('home.title').split(' '))
 const how = computed(() => tm('home.how').map((m) => ({ title: rt(m.title), text: rt(m.text) })))
-const modeIcons = ['sym_r_touch_app', 'sym_r_play_circle', 'sym_r_coronavirus', 'sym_r_target']
+const modeIcons = ['sym_r_emergency', 'sym_r_accessibility_new', 'sym_r_school', 'sym_r_badge']
 
 const cycle = systems.filter((s) => !['integumentary', 'muscular'].includes(s.id))
 const idx = ref(0)
@@ -202,9 +207,6 @@ const heroView = computed(() => ({
 
 function openPart(id) {
   if (id) router.push(`/explore/${partsById[id].home}/${id}`)
-}
-function confirmReset() {
-  $q.dialog({ title: t('home.resetProgress'), message: t('home.resetConfirm'), cancel: { flat: true, noCaps: true, label: t('common.no') }, ok: { unelevated: true, noCaps: true, color: 'negative', label: t('common.yes') } }).onOk(() => progress.reset())
 }
 </script>
 
@@ -442,107 +444,125 @@ function confirmReset() {
   }
 }
 
-.progress-block__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-.meter {
-  display: flex;
-  gap: 3px;
-  height: 10px;
-  margin-top: 12px;
-  &__seg {
-    background: color-mix(in srgb, var(--c) 16%, transparent);
-    border-radius: 3px;
-    overflow: hidden;
-    i {
-      display: block;
-      height: 100%;
-      background: var(--c);
+.today {
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+    align-items: start;
+  }
+  &__side {
+    display: grid;
+    gap: 12px;
+  }
+  &__tip {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--radius-m);
+    background: color-mix(in srgb, #ffd166 9%, var(--bg-2));
+    border: 1px solid color-mix(in srgb, #ffd166 30%, transparent);
+    line-height: 1.55;
+    .q-icon {
+      color: #e0a92e;
+      flex: none;
     }
   }
+  &__btn {
+    border-radius: 14px;
+    font-weight: 650;
+    padding: 6px 0;
+  }
 }
-.badges {
-  list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 10px;
+@media (max-width: 860px) {
+  .today__grid {
+    grid-template-columns: 1fr;
+  }
 }
-.badge {
+.shiftcard {
   display: flex;
-  gap: 14px;
   align-items: center;
-  padding: 14px;
+  gap: 14px;
+  padding: 14px 16px;
   border-radius: var(--radius-m);
-  border: 1px dashed var(--line-strong);
-  opacity: 0.55;
-  &__icon {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  &:hover {
+    border-color: var(--accent);
+  }
+  &__ring {
     flex: none;
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: var(--bg-2);
-    color: var(--muted);
+    background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0);
+    span {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      font: 700 1rem/1 var(--font-display);
+    }
   }
   &__text {
-    display: flex;
-    flex-direction: column;
+    flex: 1;
+    display: grid;
     gap: 2px;
-  }
-  &.on {
-    opacity: 1;
-    border-style: solid;
-    border-color: color-mix(in srgb, #ffc857 45%, transparent);
-    background: color-mix(in srgb, #ffc857 8%, var(--surface));
-    .badge__icon {
-      background: #ffc857;
-      color: #0c1a2c;
-    }
-  }
-}
-.sys-badges {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  li {
-    opacity: 0.5;
-    &.on {
-      opacity: 1;
-    }
-  }
-}
-.sys-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px 8px 10px;
-  border-radius: 999px;
-  border: 1px dashed var(--line-strong);
-  color: var(--ink);
-  text-decoration: none;
-  .q-icon {
-    color: var(--muted);
-  }
-  li.on & {
-    border-style: solid;
-    border-color: color-mix(in srgb, var(--c) 60%, transparent);
-    background: color-mix(in srgb, var(--c) 14%, var(--surface));
-    .q-icon {
-      color: var(--c-ink, var(--c));
+    b {
+      font-size: 1.05rem;
     }
   }
 }
 
+.labstrip__row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.labtile {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 18px 16px;
+  min-height: 150px;
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--c);
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.3;
+  &:hover,
+  &:focus-visible {
+    border-color: var(--c);
+  }
+  &__icon {
+    color: var(--c);
+  }
+  &__stars {
+    margin-top: auto;
+    color: var(--line-strong);
+    .on {
+      color: #ffd166;
+    }
+  }
+}
+body.body--light .labtile__icon {
+  color: color-mix(in srgb, var(--c) 60%, #000);
+}
+@media (max-width: 1000px) {
+  .labstrip__row {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
 .home-foot {
   max-width: 1240px;
   margin: 72px auto 0;

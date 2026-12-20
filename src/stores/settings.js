@@ -2,7 +2,7 @@ import { defineStore, acceptHMRUpdate } from 'pinia'
 import { persist } from './persist'
 
 function defaultQuality() {
-  const mobile = window.matchMedia?.('(max-width: 768px)').matches
+  const mobile = typeof window !== 'undefined' && window.matchMedia?.('(max-width: 768px)').matches
   return mobile ? 'balanced' : 'high'
 }
 
@@ -17,8 +17,12 @@ export const useSettingsStore = defineStore('settings', {
     labels: true,
     autoRotate: false,
     animate: true,
-    reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-    onboarded: false
+    reducedMotion: (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) || false,
+    onboarded: false,
+    /** shown as "Dr …" on the ID badge and in shift reports */
+    playerName: '',
+    /** career track: 'clinical' (doctor) or 'physics' (medical physicist) */
+    track: 'clinical'
   }),
   actions: {
     setLocale(l) {
@@ -34,7 +38,7 @@ export const useSettingsStore = defineStore('settings', {
 })
 
 export function initSettingsPersistence(store) {
-  persist(store, 'sh.settings', ['locale', 'dark', 'quality', 'sex', 'labels', 'autoRotate', 'animate', 'onboarded'])
+  persist(store, 'sh.settings', ['locale', 'dark', 'quality', 'sex', 'labels', 'autoRotate', 'animate', 'onboarded', 'playerName', 'track'])
 }
 
 if (import.meta.hot) {

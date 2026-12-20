@@ -150,7 +150,7 @@ export class AnatomyScene {
 
     // skin shell
     const shellGeo = buildBodyShell(this.quality === 'high' ? 144 : 112)
-    this.holoMat = hologramMaterial(this.dark ? '#8fd3ff' : '#2b6aa3')
+    this.holoMat = hologramMaterial(this.dark ? '#7fe6d6' : '#1e7f74')
     const holo = new THREE.Mesh(shellGeo, this.holoMat)
     holo.renderOrder = 10
     const solidMat = organMaterial({ color: '#e7b49a', roughness: 0.62 })
@@ -288,7 +288,7 @@ export class AnatomyScene {
   applyView() {
     const v = this.view
     const sys = v.systemId || 'overview'
-    const sysColor = new THREE.Color(systemsById[sys]?.color || '#8fd3ff')
+    const sysColor = new THREE.Color(systemsById[sys]?.color || '#46d4c0')
     const focus = new Set(v.focus || [])
     const pickables = []
 
@@ -332,7 +332,7 @@ export class AnatomyScene {
     const integ = v.systemId === 'integumentary'
     holo.visible = !integ && v.xray > 0.01
     this.holoMat.uniforms.uOpacity.value = v.xray ?? 0.2
-    this.holoMat.uniforms.uColor.value.set(this.dark ? '#8fd3ff' : '#2b6aa3')
+    this.holoMat.uniforms.uColor.value.set(this.dark ? '#7fe6d6' : '#1e7f74')
     this.holoMat.uniforms.uScan.value = v.animate ? 1 : 0
     solid.visible = integ && state !== 'hidden'
     if (solid.visible) this.applyState({ ...part, meshes: [solid] }, state === 'hidden' ? 'normal' : state, new THREE.Color('#f4b89c'), v, 0.94)
@@ -531,7 +531,7 @@ export class AnatomyScene {
         this.labelEls.set(k, el)
       }
       el.text.textContent = l.text
-      el.root.style.setProperty('--c', l.color || '#8fd3ff')
+      el.root.style.setProperty('--c', l.color || '#46d4c0')
     }
   }
 

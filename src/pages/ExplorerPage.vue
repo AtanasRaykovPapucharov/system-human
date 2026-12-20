@@ -47,6 +47,7 @@ import { systemsById, partsById, partVisibleForSex } from 'src/data'
 import { useExplorerStore } from 'stores/explorer'
 import { useSettingsStore } from 'stores/settings'
 import { useProgressStore } from 'stores/progress'
+import { useGameStore, XP } from 'stores/game'
 import { useTx } from 'src/composables/useTx'
 import AnatomyViewer from 'components/AnatomyViewer.vue'
 import SystemRail from 'components/explorer/SystemRail.vue'
@@ -63,6 +64,7 @@ const router = useRouter()
 const explorer = useExplorerStore()
 const settings = useSettingsStore()
 const progress = useProgressStore()
+const game = useGameStore()
 const { tx } = useTx()
 
 const viewer = ref(null)
@@ -136,6 +138,10 @@ function onPick(id) {
     if (!explorer.quiz.active || explorer.quiz.done || !id || explorer.quiz.answered !== null) return
     const target = explorer.quiz.queue[explorer.quiz.index]
     const ok = explorer.answerQuiz(id)
+    if (ok) {
+      game.addXp(XP.findCorrect, 'findCorrect')
+      game.track('findCorrect')
+    }
     flash.value = { id, ok, target }
     clearTimeout(flashTimer)
     flashTimer = setTimeout(() => (flash.value = null), ok ? 1200 : 2400)
@@ -198,7 +204,7 @@ const view = computed(() => ({
 
 const labels = computed(() => {
   const out = []
-  const color = system.value?.color || '#8fd3ff'
+  const color = system.value?.color || '#46d4c0'
   const name = (id) => tx(partsById[id]?.name)
   if (settings.labels) {
     if (view.value.selected) out.push({ id: view.value.selected, text: name(view.value.selected), color, kind: 'primary' })

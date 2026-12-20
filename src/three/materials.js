@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 
 /** Fresnel "hologram" material for the skin shell. */
-export function hologramMaterial(color = '#8fd3ff') {
+export function hologramMaterial(color = '#46d4c0') {
   return new THREE.ShaderMaterial({
     uniforms: {
       uColor: { value: new THREE.Color(color) },

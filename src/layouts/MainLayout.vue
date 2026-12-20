@@ -4,7 +4,7 @@
       <div class="app-header__inner">
         <router-link to="/" class="brand" :aria-label="$t('nav.home')">
           <BrandMark />
-          <span class="brand__name">{{ $t('app.name') }}</span>
+          <span v-if="$q.screen.gt.xs" class="brand__name">{{ $t('app.name') }}</span>
         </router-link>
 
         <nav v-if="$q.screen.gt.sm" class="app-nav" aria-label="main">
@@ -14,6 +14,7 @@
         </nav>
 
         <div class="app-header__actions">
+          <CareerChip :wide="$q.screen.gt.md" class="q-mr-xs" />
           <q-btn flat round dense :icon="'sym_r_search'" :aria-label="$t('nav.search')" @click="searchOpen = true">
             <q-tooltip v-if="$q.screen.gt.sm">{{ $t('nav.search') }} ( / )</q-tooltip>
           </q-btn>
@@ -29,7 +30,7 @@
 
     <q-footer v-if="!$q.screen.gt.sm" class="app-footer">
       <nav class="tabbar" aria-label="main">
-        <router-link v-for="n in nav" :key="n.to" :to="n.to" class="tabbar__item" :class="{ 'is-active': isActive(n) }">
+        <router-link v-for="n in mobileNav" :key="n.to" :to="n.to" class="tabbar__item" :class="{ 'is-active': isActive(n) }">
           <q-icon :name="n.icon" size="24px" />
           <span>{{ $t(n.label) }}</span>
         </router-link>
@@ -42,6 +43,7 @@
 
     <SearchDialog v-model="searchOpen" />
     <BadgeWatcher />
+    <LevelUpDialog />
   </q-layout>
 </template>
 
@@ -54,6 +56,8 @@ import { useSettingsStore } from 'stores/settings'
 import BrandMark from 'components/BrandMark.vue'
 import SearchDialog from 'components/SearchDialog.vue'
 import BadgeWatcher from 'components/BadgeWatcher.vue'
+import CareerChip from 'components/game/CareerChip.vue'
+import LevelUpDialog from 'components/game/LevelUpDialog.vue'
 
 defineOptions({ name: 'MainLayout' })
 
@@ -65,10 +69,12 @@ const fullscreen = computed(() => !!route.meta.fullscreen)
 const nav = [
   { to: '/', label: 'nav.home', icon: 'sym_r_home', exact: true },
   { to: '/explore', label: 'nav.explore', icon: 'sym_r_accessibility_new' },
-  { to: '/diseases', label: 'nav.diseases', icon: 'sym_r_stethoscope' },
-  { to: '/quiz', label: 'nav.quiz', icon: 'sym_r_quiz', also: ['/cards'] },
-  { to: '/glossary', label: 'nav.glossary', icon: 'sym_r_menu_book' }
+  { to: '/er', label: 'nav.er', icon: 'sym_r_emergency' },
+  { to: '/lab', label: 'nav.lab', icon: 'sym_r_science' },
+  { to: '/quiz', label: 'nav.learn', icon: 'sym_r_school', also: ['/cards', '/diseases', '/glossary', '/imaging'] },
+  { to: '/career', label: 'nav.career', icon: 'sym_r_badge', desktopOnly: true }
 ]
+const mobileNav = nav.filter((n) => !n.desktopOnly)
 const isActive = (n) => (n.exact ? route.path === n.to : [n.to, ...(n.also || [])].some((p) => route.path.startsWith(p)))
 
 // "/" or Ctrl/⌘+K opens search from anywhere

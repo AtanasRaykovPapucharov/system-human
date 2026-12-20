@@ -1,6 +1,7 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import { persist } from './persist'
 import { systems, partsById } from 'src/data'
+import { useGameStore, XP } from './game'
 
 export const useProgressStore = defineStore('progress', {
   state: () => ({
@@ -29,17 +30,32 @@ export const useProgressStore = defineStore('progress', {
     }
   },
   actions: {
-    markStudied(partId) {
-      if (partId && !this.studied.has(partId)) this.studied.add(partId)
+    /** view: true when the organ was opened in the atlas (counts for the daily mission) */
+    markStudied(partId, view = true) {
+      if (!partId || !partsById[partId]) return
+      const game = useGameStore()
+      if (view) game.track('view', partId)
+      if (!this.studied.has(partId)) {
+        this.studied.add(partId)
+        game.addXp(XP.study, 'study')
+      }
     },
     markDisease(id) {
-      if (id) this.diseasesSeen.add(id)
+      if (!id) return
+      const game = useGameStore()
+      game.track('disease', id)
+      if (!this.diseasesSeen.has(id)) {
+        this.diseasesSeen.add(id)
+        game.addXp(XP.disease, 'disease')
+      }
     },
     saveQuiz(systemId, pct) {
       this.quizBest[systemId] = Math.max(this.quizBest[systemId] || 0, pct)
+      useGameStore().addXp(XP.quizDone + (pct >= 100 ? XP.quizPerfect : 0), 'quizDone')
     },
     saveFind(systemId, pct) {
       this.findBest[systemId] = Math.max(this.findBest[systemId] || 0, pct)
+      if (pct >= 100) useGameStore().addXp(XP.findPerfect, 'findPerfect')
     },
     /** Move a flashcard up a box when known, back to box 1 when not. */
     reviewCard(partId, known) {
@@ -48,7 +64,10 @@ export const useProgressStore = defineStore('progress', {
       const cur = this.cards[partId]?.box || 0
       const box = known ? Math.min(5, Math.max(1, cur) + 1) : 1
       this.cards[partId] = { box, due: Date.now() + (known ? intervals[box] : 0) }
-      if (known) this.markStudied(partId)
+      const game = useGameStore()
+      game.track('card')
+      game.addXp(known ? XP.cardKnown : XP.cardAgain, 'card')
+      if (known) this.markStudied(partId, false)
     },
     unlockBadge(id) {
       if (this.badges[id]) return false
