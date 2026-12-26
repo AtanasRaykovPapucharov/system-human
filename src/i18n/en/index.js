@@ -6,7 +6,7 @@ export default {
   },
   lab: {
     title: 'Medical physics lab',
-    lead: 'Interactive 3D simulations: ionising radiation and dosimetry, linac radiotherapy, CT, MRI and PET. Each one has three stars to earn.',
+    lead: 'Interactive 3D simulations: ionising radiation and dosimetry, linac radiotherapy, mammography, CT, MRI and PET. Earn stars in each one.',
     stars: '{n} of {total} stars',
     trackText: 'You are on the “Physician” track. Switch to “Medical physicist” for daily lab missions and titles like “Radiotherapy physicist”.',
     trackBtn: 'Become a medical physicist',
@@ -18,6 +18,7 @@ export default {
       linac: { name: 'Radiotherapy: the linac', text: 'Plan beams, MLC and weights. Cover the tumour, spare the organs at risk and check the DVH.' },
       ct: { name: 'Computed tomography', text: 'Rotating tube, sinogram, back projection and FBP. Windows, HU and the dose–noise trade-off.' },
       mri: { name: 'Magnetic resonance', text: 'Precession, Larmor resonance, T1/T2 relaxation and spin echo. Build T1- and T2-weighted images.' },
+      mammo: { name: 'Mammography', text: 'Anode and filter, kV, mAs and compression. Balance dose (MGD) against contrast (CNR), microcalcifications and BI-RADS.' },
       pet: { name: 'Positron emission tomography', text: 'Annihilation, coincidence lines of response, attenuation correction, ¹⁸F decay and SUV.' }
     }
   },

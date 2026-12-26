@@ -63,6 +63,7 @@ import {
   symRoundedMedicalInformation,
   symRoundedMedicalServices,
   symRoundedMenuBook,
+  symRoundedMicrobiology,
   symRoundedMilitaryTech,
   symRoundedMoreHoriz,
   symRoundedNephrology,
@@ -102,6 +103,7 @@ import {
   symRoundedVolumeUp,
   symRoundedWarning,
   symRoundedWifiTethering,
+  symRoundedWoman,
   symRoundedWorkspacePremium,
   symRoundedZoomIn
 } from '@quasar/extras/material-symbols-rounded'
@@ -169,6 +171,7 @@ const map = {
   sym_r_medical_information: symRoundedMedicalInformation,
   sym_r_medical_services: symRoundedMedicalServices,
   sym_r_menu_book: symRoundedMenuBook,
+  sym_r_microbiology: symRoundedMicrobiology,
   sym_r_military_tech: symRoundedMilitaryTech,
   sym_r_more_horiz: symRoundedMoreHoriz,
   sym_r_nephrology: symRoundedNephrology,
@@ -208,6 +211,7 @@ const map = {
   sym_r_volume_up: symRoundedVolumeUp,
   sym_r_warning: symRoundedWarning,
   sym_r_wifi_tethering: symRoundedWifiTethering,
+  sym_r_woman: symRoundedWoman,
   sym_r_workspace_premium: symRoundedWorkspacePremium,
   sym_r_zoom_in: symRoundedZoomIn
 }

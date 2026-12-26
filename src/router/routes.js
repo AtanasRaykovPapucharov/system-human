@@ -20,6 +20,7 @@ const routes = [
       { path: 'lab/linac', name: 'lab-linac', component: () => import('pages/lab/LinacLab.vue') },
       { path: 'lab/ct', name: 'lab-ct', component: () => import('pages/lab/CtLab.vue') },
       { path: 'lab/mri', name: 'lab-mri', component: () => import('pages/lab/MriLab.vue') },
+      { path: 'lab/mammo', name: 'lab-mammo', component: () => import('pages/lab/MammoLab.vue') },
       { path: 'lab/pet', name: 'lab-pet', component: () => import('pages/lab/PetLab.vue') },
       { path: 'cards', name: 'cards', component: () => import('pages/CardsPage.vue') },
       { path: 'glossary', name: 'glossary', component: () => import('pages/GlossaryPage.vue') },

@@ -32,6 +32,66 @@ export function buildReproductive(api) {
   place(uterus, { pos: [0, 0.922, 0.024], rot: [-0.55, 0, 0] })
   api.part('uterus', [{ geo: uterus, color: '#e9879d', roughness: 0.45 }])
 
+  // cervix: the narrow lower segment of the uterus opening into the vagina
+  api.part('cervix', [
+    {
+      geo: merge([
+        tube(
+          [
+            [0, 0.904, 0.036],
+            [0, 0.897, 0.031],
+            [0, 0.892, 0.026]
+          ],
+          (t) => 0.0072 - 0.0012 * t,
+          { radial: 14 }
+        ),
+        place(ellipsoid(0.0062, 0.0022, 0.0062), { pos: [0, 0.8915, 0.0255], rot: [0.5, 0, 0] })
+      ]),
+      color: '#f08ba3',
+      roughness: 0.4
+    }
+  ])
+
+  // breasts: 15–20 glandular lobes with ducts converging on the nipple
+  {
+    let seed = 5
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+    const C = [0.086, 1.262, 0.078]
+    const nipple = [0.088, 1.256, 0.1]
+    const lobes = []
+    const ducts = []
+    const N = 16
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 + rnd() * 0.2
+      const r = 0.024 + rnd() * 0.01
+      // upper-outer quadrant holds more gland tissue (towards the armpit)
+      const k = Math.cos(a - 0.6) > 0.3 ? 1.25 : 1
+      const p = [C[0] + Math.cos(a) * r * k, C[1] + Math.sin(a) * r * 0.9 * k, C[2] - 0.004 + rnd() * 0.006]
+      lobes.push(place(blob(0.0075, 0.006, 0.005, (v) => v.multiplyScalar(1 + 0.18 * Math.sin(v.x * 900 + i) * Math.sin(v.y * 800)), 2), { pos: p, rot: [0, 0, a] }))
+      ducts.push(
+        tube(
+          [
+            p,
+            [(p[0] + nipple[0]) / 2, (p[1] + nipple[1]) / 2, (p[2] + nipple[2]) / 2 + 0.003],
+            nipple
+          ],
+          (t) => 0.0011 + 0.0006 * t,
+          { radial: 5, caps: false }
+        )
+      )
+    }
+    const gland = merge(lobes)
+    const duct = merge(ducts)
+    const nip = place(ellipsoid(0.0045, 0.0045, 0.003), { pos: nipple })
+    const fat = place(ellipsoid(0.05, 0.046, 0.026), { pos: [C[0], C[1] - 0.004, C[2] - 0.002] })
+    api.part('breasts', [
+      { geo: merge([fat, mirrorX(fat)]), color: '#ffe2c8', opacity: 0.28, roughness: 0.6 },
+      { geo: merge([gland, mirrorX(gland)]), color: '#f6a9bb', roughness: 0.45 },
+      { geo: merge([duct, mirrorX(duct)]), color: '#ffd3dd' },
+      { geo: merge([nip, mirrorX(nip)]), color: '#c86f83' }
+    ])
+  }
+
   api.part('vagina', [
     {
       geo: tube(

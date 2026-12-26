@@ -141,5 +141,59 @@ export const PHYSICS_QUESTIONS = [
     o: [t('Време, разстояние, екраниране', 'Time, distance, shielding'), t('Вода, храна, сън', 'Water, food, sleep'), t('Филтър, обектив, сензор', 'Filter, lens, sensor'), t('Ток, напрежение, мощност', 'Current, voltage, power')],
     a: 0,
     e: t('По-кратко време → по-малка доза; по-голямо разстояние → 1/r²; екраниране → експоненциално отслабване.', 'Less time → less dose; more distance → 1/r²; shielding → exponential attenuation.')
+  },
+  {
+    q: t('В какъв диапазон обикновено е напрежението на тръбата при мамография?', 'What is the usual tube voltage range in mammography?'),
+    o: [t('≈ 24–32 kV', '≈ 24–32 kV'), t('≈ 70–90 kV', '≈ 70–90 kV'), t('≈ 120 kV', '≈ 120 kV'), t('6 MV', '6 MV')],
+    a: 0,
+    e: t('Ниската енергия засилва фотоелектричния ефект и подчертава малките разлики между мазнините, жлезистата тъкан и тумора.', 'Low energy boosts the photoelectric effect and brings out the small differences between fat, gland and tumour.')
+  },
+  {
+    q: t('Защо гърдата се компресира при мамография?', 'Why is the breast compressed in mammography?'),
+    o: [t('По-малко доза и разсейване, по-добро разделяне на тъканите', 'Less dose and scatter, better separation of tissues'), t('За да се загрее тъканта', 'To warm the tissue'), t('За да е по-голяма гърдата на образа', 'To make the breast look larger'), t('Само за удобство на пациентката', 'Only for patient comfort')],
+    a: 0,
+    e: t('По-тънката гърда отслабва по-малко лъчението, затова е нужна по-малко доза. Разсейването и размазването от движение също намаляват, а припокриващите се тъкани се раздалечават.', 'A thinner breast attenuates less, so less dose is needed; scatter and motion blur fall and overlapping tissues spread apart.')
+  },
+  {
+    q: t('Каква е типичната средна жлезиста доза (MGD) за една мамографска проекция?', 'What is a typical mean glandular dose (MGD) for one mammographic view?'),
+    o: [t('≈ 1–2 mGy', '≈ 1–2 mGy'), t('≈ 50 mGy', '≈ 50 mGy'), t('≈ 2 Gy', '≈ 2 Gy'), t('≈ 0,001 mGy', '≈ 0.001 mGy')],
+    a: 0,
+    e: t('Съвременната цифрова мамография дава около 1–2 mGy на проекция. Това е част от дозата в миналото.', 'Modern digital mammography gives about 1–2 mGy per view – a fraction of past doses.')
+  },
+  {
+    q: t('Какво означава BI-RADS 4?', 'What does BI-RADS 4 mean?'),
+    o: [t('Подозрителна находка – биопсия', 'Suspicious finding – biopsy'), t('Нормална мамография', 'Normal mammogram'), t('Доказан карцином', 'Proven cancer'), t('Доброкачествена находка', 'Benign finding')],
+    a: 0,
+    e: t('0 – непълна оценка, 1 – негативна, 2 – доброкачествена, 3 – вероятно доброкачествена, 4 – подозрителна, 5 – силно подозрителна, 6 – доказан карцином.', '0 incomplete, 1 negative, 2 benign, 3 probably benign, 4 suspicious, 5 highly suggestive of malignancy, 6 proven malignancy.')
+  },
+  {
+    q: t('Кои два типа HPV причиняват около 70 % от рака на маточната шийка?', 'Which two HPV types cause about 70 % of cervical cancers?'),
+    o: [t('16 и 18', '16 and 18'), t('6 и 11', '6 and 11'), t('1 и 2', '1 and 2'), t('31 и 33', '31 and 33')],
+    a: 0,
+    e: t('HPV 16 и 18 са най-онкогенните типове и всички HPV ваксини предпазват от тях. Типовете 6 и 11 причиняват генитални брадавици.', 'HPV 16 and 18 are the most oncogenic types, and every HPV vaccine protects against them; types 6 and 11 cause genital warts.')
+  },
+  {
+    q: t('Кой изотоп се използва най-често при HDR брахитерапия на маточната шийка?', 'Which isotope is most often used for HDR cervical brachytherapy?'),
+    o: [t('Ir-192', 'Ir-192'), t('F-18', 'F-18'), t('Tc-99m', 'Tc-99m'), t('I-131', 'I-131')],
+    a: 0,
+    e: t('Ir-192 (T½ ≈ 74 дни, γ ≈ 0,38 MeV средно) е малък и с висока специфична активност. Апаратът „afterloader“ го придвижва в апликатора по стъпки и с различно време на престой.', 'Ir-192 (T½ ≈ 74 days, mean γ ≈ 0.38 MeV) is small with a high specific activity; an afterloader steps it through the applicator with different dwell times.')
+  },
+  {
+    q: t('Къде е точка A при брахитерапия на маточната шийка (Манчестърска система)?', 'Where is point A in cervical brachytherapy (Manchester system)?'),
+    o: [t('2 cm над и 2 cm встрани от цервикалния канал', '2 cm above and 2 cm lateral to the cervical canal'), t('В центъра на пикочния мехур', 'In the centre of the bladder'), t('На кожата на корема', 'On the skin of the abdomen'), t('5 cm встрани от средната линия', '5 cm lateral to the midline')],
+    a: 0,
+    e: t('Точка A отговаря приблизително на мястото, където уретерът се кръстосва с маточната артерия. Точка B е на 5 cm от средната линия.', 'Point A roughly corresponds to where the ureter crosses the uterine artery; point B lies 5 cm from the midline.')
+  },
+  {
+    q: t('Коя схема за облъчване на гърдата е доказано толкова ефективна, колкото 40 Gy в 15 фракции (FAST-Forward)?', 'Which whole-breast schedule was shown to be as effective as 40 Gy in 15 fractions (FAST-Forward)?'),
+    o: [t('26 Gy в 5 фракции за 1 седмица', '26 Gy in 5 fractions over 1 week'), t('2 Gy еднократно', '2 Gy once'), t('80 Gy в 40 фракции', '80 Gy in 40 fractions'), t('10 Gy в 1 фракция', '10 Gy in 1 fraction')],
+    a: 0,
+    e: t('Хипофракционирането използва ниското α/β на гърдата и тумора. Пет фракции за една седмица са удобни за пациентките и спестяват време на апарата.', 'Hypofractionation exploits the low α/β of breast tissue and tumour; five fractions in one week are easier for patients and save machine time.')
+  },
+  {
+    q: t('Защо при тангенциалните полета за гърда се използват клинове или „field-in-field“?', 'Why are wedges or field-in-field used with breast tangents?'),
+    o: [t('Да изравнят дозата, защото гърдата изтънява към зърното', 'To even out the dose because the breast thins towards the nipple'), t('За да увеличат дозата в сърцето', 'To raise the heart dose'), t('За да ускорят електроните', 'To accelerate the electrons'), t('Заради магнитното поле', 'Because of the magnetic field')],
+    a: 0,
+    e: t('Без компенсация тънката предна част получава твърде много доза, а основата – по-малко. Клинът отслабва снопа повече откъм тънката страна.', 'Without compensation the thin front part gets too much dose and the base too little; the wedge attenuates the beam more on the thin side.')
   }
 ]

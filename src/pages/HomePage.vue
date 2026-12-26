@@ -523,7 +523,7 @@ function openPart(id) {
 
 .labstrip__row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
   margin-top: 20px;
 }
@@ -558,7 +558,7 @@ function openPart(id) {
 body.body--light .labtile__icon {
   color: color-mix(in srgb, var(--c) 60%, #000);
 }
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   .labstrip__row {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }

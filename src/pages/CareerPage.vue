@@ -51,7 +51,7 @@
           </div>
           <div>
             <dt><q-icon name="sym_r_science" />{{ $t('nav.lab') }}</dt>
-            <dd>{{ game.labTotalStars }}<small> / 15 ★</small></dd>
+            <dd>{{ game.labTotalStars }}<small> / {{ TOTAL_STARS }} ★</small></dd>
           </div>
           <div>
             <dt><q-icon name="sym_r_assignment" />{{ $t('career.shifts') }}</dt>
@@ -137,6 +137,7 @@ import { useSettingsStore } from 'stores/settings'
 import { useTx } from 'src/composables/useTx'
 import BrandMark from 'components/BrandMark.vue'
 import MissionsCard from 'components/game/MissionsCard.vue'
+import { TOTAL_STARS } from 'pages/lab/sims'
 
 defineOptions({ name: 'CareerPage' })
 

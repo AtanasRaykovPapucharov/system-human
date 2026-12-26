@@ -127,6 +127,14 @@ export function createLinacScene(container) {
     const body = new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ color: '#9fdcd3', transparent: true, opacity: 0.13, roughness: 0.3, depthWrite: false }))
     const outline = new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeo, 30), new THREE.LineBasicMaterial({ color: '#7fe6d6', transparent: true, opacity: 0.4 }))
     patient.add(body, outline)
+    // extra body parts in the slice (e.g. breasts above the chest wall)
+    for (const e of p.body.extra || []) {
+      const es = new THREE.Shape()
+      es.absellipse(e.x * CM, e.y * CM, e.a * CM, e.b * CM, 0, Math.PI * 2)
+      const eg = new THREE.ExtrudeGeometry(es, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 4, curveSegments: 32 })
+      eg.translate(0, 0, -0.08)
+      patient.add(new THREE.Mesh(eg, body.material))
+    }
     const sph = new THREE.SphereGeometry(1, 28, 18)
     const ptv = new THREE.Mesh(sph, new THREE.MeshStandardMaterial({ color: '#ff4d6d', emissive: '#801020', transparent: true, opacity: 0.55, depthWrite: false }))
     ptv.scale.setScalar(p.ptv.r * CM)

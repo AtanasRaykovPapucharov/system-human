@@ -7,10 +7,17 @@ import { createPet, decay, suv, LESION_SITES } from 'src/lab/pet'
 import { PHYSICS_QUESTIONS, SOURCES, LIMITS } from 'src/data/physics'
 import { generatePhysicsQuiz } from 'src/composables/quizGenerator'
 import { useGameStore, missionsForDay, MISSIONS, RANKS } from 'stores/game'
+import { expose, TARGETS, makeBreast, renderImage, MGD_LIMIT, ROSE } from 'src/lab/mammo'
 
 const B = (...angles) => angles.map((angle) => ({ angle, weight: 1 }))
 
 describe('radiotherapy dose engine', () => {
+  it('breast tangents need wedges; anterior beams hit the heart', () => {
+    const plan = PLANS.find((p) => p.id === 'breast')
+    expect(computeDose(plan, B(300, 120)).metrics.ok).toBe(false)
+    const ant = computeDose(plan, B(0, 60)).metrics
+    expect(ant.oars.find((o) => o.id === 'heart').ok).toBe(false)
+  })
   it('a single beam is never an acceptable plan (hot entrance, cold exit)', () => {
     for (const plan of PLANS) for (const a of [0, 90, 180, 270]) expect(computeDose(plan, B(a)).metrics.ok).toBe(false)
   })
@@ -18,7 +25,12 @@ describe('radiotherapy dose engine', () => {
     const solutions = {
       prostate: B(0, 60, 120, 240, 300),
       lung: B(20, 160, 300),
-      brain: B(270, 90, 210)
+      brain: B(270, 90, 210),
+      breast: [
+        { angle: 300, weight: 1, wedge: 45 },
+        { angle: 120, weight: 1, wedge: -30 }
+      ],
+      cervix: B(0, 90, 180, 270)
     }
     for (const plan of PLANS) {
       const m = computeDose(plan, solutions[plan.id]).metrics
@@ -145,5 +157,35 @@ describe('physicist track', () => {
     expect(game.labStar('ct', 'hu')).toBe(false)
     expect(game.labStars('ct')).toBe(1)
     expect(game.xp).toBe(40)
+  })
+})
+
+describe('mammography model', () => {
+  const tg = Object.fromEntries(TARGETS.map((x) => [x.id, x]))
+  it('MGD per view is in the 1–2 mGy range for a standard compressed breast', () => {
+    const r = expose({ kVp: 28, mAs: 80, thickness: 4.5, target: tg.MoMo, g: 0.5 })
+    expect(r.mgd).toBeGreaterThan(1)
+    expect(r.mgd).toBeLessThan(2)
+  })
+  it('higher kV lowers contrast; compression lowers dose', () => {
+    const lo = expose({ kVp: 26, mAs: 80, thickness: 4.5, target: tg.MoMo, g: 0.5 })
+    const hi = expose({ kVp: 34, mAs: 80, thickness: 4.5, target: tg.MoMo, g: 0.5 })
+    expect(hi.cMass).toBeLessThan(lo.cMass)
+    // same image quality needs far more dose without compression
+    const comp = expose({ kVp: 29, mAs: 100, thickness: 4.5, target: tg.MoRh, g: 0.5 })
+    const thick = expose({ kVp: 29, mAs: 100, thickness: 7, target: tg.MoRh, g: 0.5 })
+    expect(comp.cnr).toBeGreaterThan(thick.cnr)
+    expect(comp.cnr).toBeGreaterThanOrEqual(ROSE)
+    expect(comp.mgd).toBeLessThanOrEqual(MGD_LIMIT)
+  })
+  it('renders an image with the calcifications brighter than their surroundings', () => {
+    let seed = 9
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    const b = makeBreast(rnd)
+    const { pixels } = renderImage(b, { kVp: 28, mAs: 300, thickness: 4.5, target: tg.MoMo, g: 0.3 }, rnd)
+    const W = 180
+    const calc = b.dots.reduce((n, d) => n + pixels[d.y * W + d.x], 0) / b.dots.length
+    const near = b.dots.reduce((n, d) => n + pixels[(d.y + 7) * W + d.x + 7], 0) / b.dots.length
+    expect(calc).toBeGreaterThan(near)
   })
 })

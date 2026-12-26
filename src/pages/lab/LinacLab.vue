@@ -1,5 +1,5 @@
 <template>
-  <LabShell :title="$t('lab.sims.linac.name')" icon="sym_r_radiology" :stars="stars">
+  <LabShell :title="$t('lab.sims.linac.name')" icon="sym_r_radiology" :stars="stars" :max-stars="PLANS.length">
     <template #stage>
       <div ref="host" class="stage-host" />
       <div class="stage-hud">
@@ -40,6 +40,7 @@
           <span class="beam-list__angle">{{ b.angle }}°</span>
           <q-slider v-model="b.weight" :min="0" :max="2" :step="0.1" dense color="primary" :disable="delivering" :aria-label="`${tx(T.weight)} ${b.angle}°`" />
           <span class="beam-list__w">{{ b.weight.toFixed(1) }}</span>
+          <q-select v-model="b.wedge" :options="WEDGES" emit-value map-options dense borderless options-dense :disable="delivering" class="beam-list__wedge" :aria-label="tx(T.wedge)" @click.stop />
           <q-btn flat round dense size="sm" icon="sym_r_close" :aria-label="tx(T.remove)" :disable="delivering" @click.stop="beams.splice(i, 1)" />
         </li>
       </ul>
@@ -100,6 +101,7 @@ const T = {
   clear: t('Изчисти', 'Clear'),
   weight: t('Тегло', 'Weight'),
   remove: t('Премахни', 'Remove'),
+  wedge: t('Клин', 'Wedge'),
   mlc: t('MLC по формата на тумора', 'MLC shaped to the tumour'),
   hot: t('Гореща точка', 'Hot spot'),
   dvh: t('Хистограма доза–обем', 'Dose–volume histogram'),
@@ -128,16 +130,17 @@ const result = shallowRef(computeDose(plan.value, [], {}))
 let uid = 0
 let ran = false
 
+const WEDGES = [-60, -45, -30, -15, 0, 15, 30, 45, 60].map((v) => ({ value: v, label: v ? `◢ ${v > 0 ? '+' : '−'}${Math.abs(v)}°` : '—' }))
 const oarName = (id) => plan.value.oars.find((o) => o.id === id)?.name
 function addBeam(a) {
   a = ((Math.round(a / 5) * 5) % 360 + 360) % 360
   if (beams.value.some((b) => Math.abs(((b.angle - a + 540) % 360) - 180) < 5)) return
   if (beams.value.length >= 9) return
-  beams.value.push({ id: ++uid, angle: a, weight: 1 })
+  beams.value.push({ id: ++uid, angle: a, weight: 1, wedge: 0 })
   sel.value = beams.value.length - 1
 }
 function preset(angles) {
-  beams.value = angles.map((a) => ({ id: ++uid, angle: a, weight: 1 }))
+  beams.value = angles.map((a) => ({ id: ++uid, angle: a, weight: 1, wedge: 0 }))
   sel.value = -1
 }
 function selectPlan(id) {
@@ -177,7 +180,10 @@ function drawPlan() {
   g.setTransform(dpr, 0, 0, dpr, 0, 0)
   const p = plan.value
   const r = result.value
-  const s = Math.min(W / (2 * p.body.a + 12), H / (2 * p.body.b + 12))
+  const ext = p.body.extra || []
+  const hx = Math.max(p.body.a, ...ext.map((e) => Math.abs(e.x) + e.a))
+  const hy = Math.max(p.body.b, ...ext.map((e) => Math.abs(e.y) + e.b))
+  const s = Math.min(W / (2 * hx + 12), H / (2 * hy + 12))
   const cx = W / 2
   const cy = H / 2
   const X = (x) => cx + x * s
@@ -185,10 +191,12 @@ function drawPlan() {
   geom = { X, Y, s, cx, cy }
   g.fillStyle = '#061217'
   g.fillRect(0, 0, W, H)
-  g.beginPath()
-  g.ellipse(cx, cy, p.body.a * s, p.body.b * s, 0, 0, Math.PI * 2)
   g.fillStyle = '#1c3138'
-  g.fill()
+  for (const e of [{ x: 0, y: 0, a: p.body.a, b: p.body.b }, ...(p.body.extra || [])]) {
+    g.beginPath()
+    g.ellipse(X(e.x), Y(e.y), e.a * s, e.b * s, 0, 0, Math.PI * 2)
+    g.fill()
+  }
   // dose wash
   const off = document.createElement('canvas')
   off.width = r.nx
@@ -238,14 +246,14 @@ function drawPlan() {
   // beam start on an ellipse just outside the body, so lines and labels stay on the canvas
   const reach = (sx, sy) => {
     // distance from the isocentre along (sx, sy) to an ellipse 3 cm outside the skin
-    const A = p.body.a + 3
-    const Bb = p.body.b + 3
+    const A = hx + 3
+    const Bb = hy + 3
     const qa = (sx / A) ** 2 + (sy / Bb) ** 2
     const qb = 2 * ((p.ptv.x * sx) / (A * A) + (p.ptv.y * sy) / (Bb * Bb))
     const qc = (p.ptv.x / A) ** 2 + (p.ptv.y / Bb) ** 2 - 1
     return (-qb + Math.sqrt(qb * qb - 4 * qa * qc)) / (2 * qa)
   }
-  const drawBeam = (a, color, dash, label) => {
+  const drawBeam = (a, color, dash, label, wedge = 0) => {
     const th = (a * Math.PI) / 180
     const sx = Math.sin(th)
     const sy = Math.cos(th)
@@ -261,6 +269,21 @@ function drawPlan() {
       g.lineTo(X(p.ptv.x - sx * 6 + px * side * (w / 2)), Y(p.ptv.y - sy * 6 + py * side * (w / 2)))
       g.stroke()
     }
+    if (wedge) {
+      // wedge drawn at the beam entry: thick end where the intensity is lowest
+      const thick = wedge > 0 ? -1 : 1
+      const bx = p.ptv.x + sx * (R - 1)
+      const by = p.ptv.y + sy * (R - 1)
+      const hgt = 0.6 + 1.4 * Math.tan((Math.abs(wedge) * Math.PI) / 180) * 0.6
+      g.setLineDash([])
+      g.beginPath()
+      g.moveTo(X(bx + px * (w / 2) * thick), Y(by + py * (w / 2) * thick))
+      g.lineTo(X(bx - px * (w / 2) * thick), Y(by - py * (w / 2) * thick))
+      g.lineTo(X(bx + px * (w / 2) * thick + sx * hgt), Y(by + py * (w / 2) * thick + sy * hgt))
+      g.closePath()
+      g.fillStyle = color
+      g.fill()
+    }
     if (label) {
       g.setLineDash([])
       g.fillStyle = color
@@ -269,7 +292,7 @@ function drawPlan() {
       g.fillText(label, Math.min(W - 16, Math.max(16, X(p.ptv.x + sx * (R + 1.8)))), Math.min(H - 6, Math.max(12, Y(p.ptv.y + sy * (R + 1.8)) + 4)))
     }
   }
-  beams.value.forEach((b, i) => drawBeam(b.angle, i === sel.value ? '#ffd166' : 'rgba(127,230,214,0.85)', [], `${b.angle}°`))
+  beams.value.forEach((b, i) => drawBeam(b.angle, i === sel.value ? '#ffd166' : 'rgba(127,230,214,0.85)', [], `${b.angle}°`, b.wedge))
   drawBeam(gantry.value, 'rgba(255,255,255,0.35)', [4, 4], '')
   g.setLineDash([])
 }
@@ -447,7 +470,7 @@ onBeforeUnmount(() => {
   gap: 4px;
   li {
     display: grid;
-    grid-template-columns: 44px 1fr 32px 32px;
+    grid-template-columns: 44px 1fr 30px 74px 30px;
     align-items: center;
     gap: 8px;
     padding: 2px 8px;
@@ -465,6 +488,13 @@ onBeforeUnmount(() => {
     font-variant-numeric: tabular-nums;
     color: var(--muted);
     font-size: 0.8125rem;
+  }
+  &__wedge {
+    font-size: 0.8125rem;
+    :deep(.q-field__native) {
+      min-height: 28px;
+      padding: 0;
+    }
   }
 }
 .star-on {

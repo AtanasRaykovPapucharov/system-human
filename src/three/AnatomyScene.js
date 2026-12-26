@@ -343,23 +343,25 @@ export class AnatomyScene {
       const mat = m.material
       const sexOk = !m.userData.sex || m.userData.sex === v.sex
       m.visible = state !== 'hidden' && sexOk
-      const wantTransparent = baseOpacity < 1 || ['ghost', 'dim', 'dimhover'].includes(state)
+      // a layer may be see-through by design (e.g. breast fat around the glands)
+      const lo = m.userData.layer?.opacity ?? 1
+      const wantTransparent = baseOpacity < 1 || lo < 1 || ['ghost', 'dim', 'dimhover'].includes(state)
       if (mat.transparent !== wantTransparent) {
         mat.transparent = wantTransparent
         mat.needsUpdate = true
       }
-      mat.depthWrite = !['ghost', 'dim', 'dimhover'].includes(state)
+      mat.depthWrite = lo >= 1 && !['ghost', 'dim', 'dimhover'].includes(state)
       mat.color.copy(m.userData.baseColor)
       mat.emissive.setRGB(0, 0, 0)
       mat.emissiveIntensity = 1
-      mat.opacity = baseOpacity
+      mat.opacity = baseOpacity * lo
       if (state === 'ghost') {
         mat.color.lerp(GREY, 0.55)
-        mat.opacity = this.dark ? 0.07 : 0.12
+        mat.opacity = (this.dark ? 0.07 : 0.12) * lo
       } else if (state === 'dim') {
-        mat.opacity = 0.22
+        mat.opacity = 0.22 * lo
       } else if (state === 'dimhover') {
-        mat.opacity = 0.5
+        mat.opacity = 0.5 * lo
       }
       m.userData.glow = null
       if (['focus', 'selected', 'hover', 'dimhover', 'correct', 'wrong'].includes(state)) {

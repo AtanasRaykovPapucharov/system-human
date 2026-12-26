@@ -88,6 +88,19 @@ export const tests = [
     uses: L(['Остеопороза', 'Osteoporosis'])
   },
   {
+    id: 'mammo',
+    kind: 'imaging',
+    icon: 'sym_r_woman',
+    name: t('Мамография', 'Mammography'),
+    ionizing: true,
+    dose: { value: 0.4, label: t('≈ 2 mGy средна жлезиста доза на проекция; ≈ 0,4 mSv ефективна доза за изследване (2 проекции на гърда)', '≈ 2 mGy mean glandular dose per view; ≈ 0.4 mSv effective dose per exam (2 views per breast)') },
+    principle: t(
+      'Рентгенография с ниско напрежение (около 24–32 kV) и аноди от молибден, родий или волфрам. Меките тъкани на гърдата се различават слабо и ниската енергия засилва фотоелектричния ефект и контраста. Компресията изтънява гърдата: намалява дозата и разсейването и разделя припокриващите се тъкани. Стандартните проекции са CC и MLO. Томосинтезата (DBT) прави псевдо-3D образ.',
+      'X-ray imaging at low voltage (about 24–32 kV) with molybdenum, rhodium or tungsten anodes. Breast soft tissues differ only slightly, and the low energy boosts the photoelectric effect and the contrast. Compression thins the breast, lowering dose and scatter and separating overlapping tissue. Standard views are CC and MLO; tomosynthesis (DBT) gives a pseudo-3D image.'
+    ),
+    uses: L(['Скрининг за рак на гърдата', 'Breast cancer screening'], ['Микрокалцификати при DCIS', 'Microcalcifications in DCIS'], ['Оценка по BI-RADS 0–6', 'BI-RADS 0–6 assessment'])
+  },
+  {
     id: 'ecg',
     kind: 'test',
     icon: 'sym_r_ecg_heart',
@@ -142,7 +155,31 @@ export const tests = [
     name: t('Биопсия / цитология', 'Biopsy / cytology'),
     ionizing: false,
     principle: t('Взема се малко тъкан или клетки и патолог ги изследва под микроскоп – окончателната диагноза за рак.', 'A small sample of tissue or cells is examined by a pathologist under a microscope – the definitive test for cancer.'),
-    uses: L(['Меланом', 'Melanoma'], ['Рак на маточната шийка', 'Cervical cancer'])
+    uses: L(['Меланом', 'Melanoma'], ['Рак на маточната шийка', 'Cervical cancer'], ['Рак на гърдата – core биопсия под ехографски контрол', 'Breast cancer – ultrasound-guided core biopsy'])
+  },
+  {
+    id: 'hpv',
+    kind: 'test',
+    icon: 'sym_r_microbiology',
+    name: t('HPV тест и цитонамазка', 'HPV test and smear (Pap) test'),
+    ionizing: false,
+    principle: t(
+      'Взема се проба от маточната шийка. HPV ДНК тестът търси високорискови типове на вируса и СЗО го препоръчва като първи избор. Цитологията (тест на Папаниколау) търси абнормни клетки. При положителен резултат следва колпоскопия.',
+      'A sample is taken from the cervix. The HPV DNA test looks for high-risk virus types and is WHO’s first-choice screening test; cytology (the Pap test) looks for abnormal cells. A positive result leads to colposcopy.'
+    ),
+    uses: L(['Скрининг за рак на маточната шийка', 'Cervical cancer screening'], ['Откриване на CIN', 'Detecting CIN'])
+  },
+  {
+    id: 'colposcopy',
+    kind: 'test',
+    icon: 'sym_r_zoom_in',
+    name: t('Колпоскопия', 'Colposcopy'),
+    ionizing: false,
+    principle: t(
+      'Шийката се оглежда под увеличение след нанасяне на оцетна киселина. Абнормният епител побелява (ацетобял) и от него се взема прицелна биопсия.',
+      'The cervix is examined under magnification after applying acetic acid; abnormal epithelium turns white (acetowhite) and a targeted biopsy is taken.'
+    ),
+    uses: L(['Оценка след положителен HPV тест', 'Work-up after a positive HPV test'], ['CIN и ранен рак', 'CIN and early cancer'])
   },
   {
     id: 'eye',
@@ -240,7 +277,13 @@ export const cases = {
   otitis: { tests: ['exam'], age: [3, 9], vitals: { temp: 38.1 } },
   pcos: { tests: ['us', 'labs'], age: [17, 35] },
   endometriosis: { tests: ['us', 'mri'], age: [20, 42] },
-  cervical_cancer: { tests: ['biopsy'], age: [30, 58] },
+  cervical_cancer: { tests: ['colposcopy', 'biopsy'], age: [32, 60] },
+  cin: { tests: ['hpv', 'colposcopy'], age: [25, 45] },
+  breast_cancer: { tests: ['mammo', 'biopsy'], age: [45, 74] },
+  dcis: { tests: ['mammo'], age: [45, 70] },
+  lobular_breast_cancer: { tests: ['mammo', 'mri', 'biopsy'], age: [50, 75] },
+  fibroadenoma: { tests: ['us'], age: [18, 34] },
+  mastitis: { tests: ['exam', 'us'], age: [22, 36], vitals: { temp: 38.8, hr: 104 } },
   bph: { tests: ['us', 'exam'], age: [55, 80] },
   testicular_cancer: { tests: ['us'], age: [17, 36] }
 }
