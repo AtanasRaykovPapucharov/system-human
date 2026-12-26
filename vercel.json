@@ -12,7 +12,7 @@
   ],
   "headers": [
     {
-      "source": "/(sw.js|workbox-(.*).js)",
+      "source": "/(sw\\.js|workbox-.*\\.js)",
       "headers": [
         {
           "key": "Cache-Control",
