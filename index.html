@@ -18,6 +18,24 @@
       content="Разгледай нервната, ендокринната, храносмилателната и всички останали системи в човека върху интерактивен 3D модел."
     />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Game Book Hub: официалният адрес е gamebookhub.com/systemhuman/ -->
+    <link rel="canonical" href="https://gamebookhub.com/systemhuman/" />
+    <meta property="og:url" content="https://gamebookhub.com/systemhuman/" />
+    <meta property="og:image" content="https://gamebookhub.com/og/system-human.jpg" />
+    <meta property="og:type" content="website" />
+    <script>
+      // пазачът (middleware.js) слага ?gbh_c=1 при пренасочване от служебния адрес – махаме го от адреса
+      ;(function () {
+        try {
+          var u = new URL(location.href)
+          if (u.searchParams.has('gbh_c')) {
+            u.searchParams.delete('gbh_c')
+            history.replaceState(history.state, '', u.pathname + u.search + u.hash)
+          }
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <!-- quasar:entry-point -->

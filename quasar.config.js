@@ -6,11 +6,13 @@ import { fileURLToPath } from 'node:url'
 const r = (p) => fileURLToPath(new URL(p, import.meta.url))
 
 export default defineConfig((ctx) => {
-  // PREVIEW_BUILD=1 → hash routing + relative paths (for static hosting in sub-folders)
-  const preview = process.env.PREVIEW_BUILD === '1'
+  // Играта се отваря като път на Game Book Hub (gamebookhub.com/systemhuman/ → rewrite към този проект),
+  // затова винаги: относителни пътища ('./') и hash адреси (#/lab) – работи и на system-human.vercel.app,
+  // и под /systemhuman/ в хъба, без да знае пътя.
 
   return {
-    boot: ['icons', 'i18n', 'locale-sync'],
+    // 'gbh' е първи: сваля прогреса от облака на хъба, преди store-овете да прочетат localStorage
+    boot: ['gbh', 'icons', 'i18n', 'locale-sync'],
 
     css: ['app.scss'],
 
@@ -22,7 +24,7 @@ export default defineConfig((ctx) => {
         browser: ['es2022', 'firefox115', 'chrome115', 'safari15.4'],
         node: 'node20'
       },
-      vueRouterMode: preview ? 'hash' : 'history',
+      vueRouterMode: 'hash',
       // classic Quasar aliases
       alias: {
         src: r('./src'),
@@ -33,7 +35,7 @@ export default defineConfig((ctx) => {
         boot: r('./src/boot'),
         assets: r('./src/assets')
       },
-      publicPath: preview ? './' : '/',
+      publicPath: './',
       extendViteConf(viteConf) {
         viteConf.build = viteConf.build || {}
         viteConf.build.chunkSizeWarningLimit = 1200
