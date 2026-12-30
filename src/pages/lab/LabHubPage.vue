@@ -20,7 +20,7 @@
 
     <div class="sims">
       <router-link v-for="s in SIMS" :key="s.id" :to="`/lab/${s.id}`" class="sim" :style="{ '--c': s.color }">
-        <span class="sim__icon"><q-icon :name="s.icon" size="30px" /></span>
+        <span class="sim__icon"><q-icon :name="s.icon" size="30px" /><i v-if="s.seq" class="sim__seq" :aria-label="$t('lab.step', { n: s.seq })">{{ s.seq }}</i></span>
         <span class="sim__body">
           <span class="sim__name t-h3">{{ $t(`lab.sims.${s.id}.name`) }}</span>
           <span class="t-small t-muted">{{ $t(`lab.sims.${s.id}.text`) }}</span>
@@ -132,7 +132,22 @@ const total = SIMS.reduce((n, s) => n + s.stars, 0)
   &:focus-visible {
     border-color: var(--c);
   }
+  &__seq {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--c);
+    color: #06141a;
+    font: 700 0.75rem/1 var(--font-display);
+    font-style: normal;
+  }
   &__icon {
+    position: relative;
     flex: none;
     width: 56px;
     height: 56px;

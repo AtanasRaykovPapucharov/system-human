@@ -195,5 +195,83 @@ export const PHYSICS_QUESTIONS = [
     o: [t('Да изравнят дозата, защото гърдата изтънява към зърното', 'To even out the dose because the breast thins towards the nipple'), t('За да увеличат дозата в сърцето', 'To raise the heart dose'), t('За да ускорят електроните', 'To accelerate the electrons'), t('Заради магнитното поле', 'Because of the magnetic field')],
     a: 0,
     e: t('Без компенсация тънката предна част получава твърде много доза, а основата – по-малко. Клинът отслабва снопа повече откъм тънката страна.', 'Without compensation the thin front part gets too much dose and the base too little; the wedge attenuates the beam more on the thin side.')
+  },
+  {
+    q: t('Какво измерва кермата (KERMA)?', 'What does kerma (KERMA) measure?'),
+    o: [t('Кинетичната енергия, предадена на заредени частици в единица маса', 'Kinetic energy transferred to charged particles per unit mass'), t('Погълнатата енергия в единица маса', 'Energy absorbed per unit mass'), t('Заряда на йоните във въздух', 'Ion charge in air'), t('Броя частици на единица площ', 'Particles per unit area')],
+    a: 0,
+    e: t('Кермата се отчита в точката на взаимодействие на фотона. Дозата – там, където електроните оставят енергията си. Затова в зоната на натрупване D < K.', 'Kerma is counted where the photon interacts; dose where the electrons deposit their energy – hence D < K in the build-up region.')
+  },
+  {
+    q: t('При равновесие на заредените частици (CPE) погълнатата доза е равна на…', 'Under charged-particle equilibrium (CPE) the absorbed dose equals…'),
+    o: [t('колизионната керма Kcol', 'the collision kerma Kcol'), t('експозицията X', 'the exposure X'), t('радиационната керма Krad', 'the radiative kerma Krad'), t('ефективната доза E', 'the effective dose E')],
+    a: 0,
+    e: t('D = Kcol = Ψ·(μen/ρ). След dmax има само преходно равновесие: D = β·Kcol, β > 1.', 'D = Kcol = Ψ·(μen/ρ); beyond dmax there is only transient equilibrium: D = β·Kcol, β > 1.')
+  },
+  {
+    q: t('На колко C/kg е равен 1 рентген (R)?', 'How many C/kg is 1 roentgen (R)?'),
+    o: [t('2,58·10⁻⁴ C/kg', '2.58·10⁻⁴ C/kg'), t('1 C/kg', '1 C/kg'), t('0,01 C/kg', '0.01 C/kg'), t('3,7·10¹⁰ C/kg', '3.7·10¹⁰ C/kg')],
+    a: 0,
+    e: t('Експозицията е заряд на единица маса въздух. С W/e = 33,97 J/C 1 R отговаря на около 8,76 mGy въздушна керма.', 'Exposure is charge per unit mass of air; with W/e = 33.97 J/C, 1 R corresponds to about 8.76 mGy of air kerma.')
+  },
+  {
+    q: t('В коя област на напрежението работи дозиметричната йонизационна камера?', 'In which voltage region does a dosimetric ionisation chamber operate?'),
+    o: [t('Насищане (без газово усилване)', 'Saturation (no gas gain)'), t('Гайгер–Мюлер', 'Geiger–Müller'), t('Пропорционална', 'Proportional'), t('Рекомбинация', 'Recombination')],
+    a: 0,
+    e: t('В областта на насищане се събират всички първични йони. Сигналът е пропорционален на дозата и почти не зависи от напрежението.', 'In saturation all primary ions are collected; the signal is proportional to dose and nearly independent of voltage.')
+  },
+  {
+    q: t('Защо Гайгер–Мюлеровият брояч не може да мери енергия?', 'Why can a Geiger–Müller counter not measure energy?'),
+    o: [t('Всеки разряд е еднакъв, независимо от първичната йонизация', 'Every discharge is the same regardless of primary ionisation'), t('Няма газ', 'It has no gas'), t('Работи при ниско напрежение', 'It runs at low voltage'), t('Брои само неутрони', 'It counts only neutrons')],
+    a: 0,
+    e: t('Лавината се разпространява по целия анод, затова амплитудата е постоянна. Мъртвото време (~100 µs) губи импулси при високи скорости.', 'The avalanche spreads along the whole anode, so the amplitude is constant; dead time (~100 µs) loses counts at high rates.')
+  },
+  {
+    q: t('Каква е формулата на Браг–Грей?', 'What is the Bragg–Gray relation?'),
+    o: [t('D_med = D_gas·(S̄/ρ)_med,gas', 'D_med = D_gas·(S̄/ρ)_med,gas'), t('D = K·(1 − g)', 'D = K·(1 − g)'), t('E = Σ w_T·H_T', 'E = Σ w_T·H_T'), t('A = λN', 'A = λN')],
+    a: 0,
+    e: t('Малката газова кухина не смущава флуенса на електроните. Дозата в средата се получава от дозата в газа и отношението на спирателните способности.', 'A small gas cavity does not perturb the electron fluence; the medium dose follows from the gas dose and the stopping-power ratio.')
+  },
+  {
+    q: t('Как се изчислява TPR20,10 от PDD по TRS-398?', 'How is TPR20,10 obtained from PDD per TRS-398?'),
+    o: [t('1,2661·PDD20,10 − 0,0595', '1.2661·PDD20,10 − 0.0595'), t('PDD(10)/100', 'PDD(10)/100'), t('2,33·R50', '2.33·R50'), t('PDD(20) − PDD(10)', 'PDD(20) − PDD(10)')],
+    a: 0,
+    e: t('PDD20,10 = PDD(20)/PDD(10) за поле 10×10 cm при SSD 100 cm. TPR20,10 е индексът на качество на фотонния сноп, по който се взима k_Q.', 'PDD20,10 = PDD(20)/PDD(10) for a 10×10 cm field at SSD 100 cm; TPR20,10 is the photon beam-quality index used to look up k_Q.')
+  },
+  {
+    q: t('Колко е средната енергия на електронен сноп с R50 = 3,0 cm?', 'What is the mean energy of an electron beam with R50 = 3.0 cm?'),
+    o: [t('≈ 7 MeV', '≈ 7 MeV'), t('≈ 3 MeV', '≈ 3 MeV'), t('≈ 15 MeV', '≈ 15 MeV'), t('≈ 1,3 MeV', '≈ 1.3 MeV')],
+    a: 0,
+    e: t('E0 ≈ 2,33·R50 = 2,33 × 3,0 ≈ 7 MeV. Референтната дълбочина е z_ref = 0,6·R50 − 0,1 = 1,7 cm.', 'E0 ≈ 2.33·R50 = 2.33 × 3.0 ≈ 7 MeV; the reference depth is z_ref = 0.6·R50 − 0.1 = 1.7 cm.')
+  },
+  {
+    q: t('Какво коригира k_TP при йонизационна камера?', 'What does k_TP correct for in an ionisation chamber?'),
+    o: [t('Плътността на въздуха в кухината (T и P)', 'Air density in the cavity (T and P)'), t('Качеството на снопа', 'Beam quality'), t('Полярността', 'Polarity'), t('Рекомбинацията', 'Recombination')],
+    a: 0,
+    e: t('k_TP = (273,2 + T)/(273,2 + 20) · 101,325/P. По-топъл или по-разреден въздух означава по-малко маса в кухината и по-малък сигнал.', 'k_TP = (273.2 + T)/(273.2 + 20) · 101.325/P: warmer or thinner air means less mass in the cavity and less signal.')
+  },
+  {
+    q: t('С колко се загрява водата при доза 1 Gy?', 'How much does 1 Gy warm water?'),
+    o: [t('≈ 0,24 mK', '≈ 0.24 mK'), t('≈ 1 K', '≈ 1 K'), t('≈ 0,24 K', '≈ 0.24 K'), t('≈ 24 mK', '≈ 24 mK')],
+    a: 0,
+    e: t('ΔT = D/c = 1 J/kg ÷ 4186 J/(kg·K) ≈ 0,24 mK. Затова калориметрите са първични еталони, но са изключително трудни за изграждане.', 'ΔT = D/c = 1 J/kg ÷ 4186 J/(kg·K) ≈ 0.24 mK – which is why calorimeters are primary standards but extremely hard to build.')
+  },
+  {
+    q: t('Коя операционна величина показва личният дозиметър за оценка на ефективната доза?', 'Which operational quantity does a personal dosimeter show to estimate effective dose?'),
+    o: [t('Hp(10)', 'Hp(10)'), t('H*(10)', 'H*(10)'), t('Hp(0,07)', 'Hp(0.07)'), t('X', 'X')],
+    a: 0,
+    e: t('Hp(10) е на 10 mm дълбочина в тялото. Hp(0,07) е за кожата, Hp(3) – за лещата на окото, а H*(10) – за мониторинг на работните места.', 'Hp(10) is at 10 mm depth in the body; Hp(0.07) is for skin, Hp(3) for the eye lens and H*(10) for area monitoring.')
+  },
+  {
+    q: t('Какъв е тегловният фактор w_T на гърдата по ICRP 103?', 'What is the tissue weighting factor w_T of the breast in ICRP 103?'),
+    o: [t('0,12', '0.12'), t('0,05', '0.05'), t('0,01', '0.01'), t('0,20', '0.20')],
+    a: 0,
+    e: t('0,12 имат червеният костен мозък, дебелото черво, белият дроб, стомахът, гърдата и останалите тъкани. Гонадите са 0,08. Пикочният мехур, хранопроводът, черният дроб и щитовидната жлеза са 0,04. Костните повърхности, мозъкът, слюнчените жлези и кожата са 0,01.', '0.12 for red bone marrow, colon, lung, stomach, breast and remainder; 0.08 gonads; 0.04 bladder, oesophagus, liver, thyroid; 0.01 bone surface, brain, salivary glands, skin.')
+  },
+  {
+    q: t('Как се променя дозата във вода зад слой белодробна тъкан при 6 MV?', 'How does the dose in water change behind a layer of lung tissue at 6 MV?'),
+    o: [t('Повишава се – по-малко отслабване', 'It rises – less attenuation'), t('Намалява – повече отслабване', 'It falls – more attenuation'), t('Не се променя', 'It does not change'), t('Става нула', 'It becomes zero')],
+    a: 0,
+    e: t('Белият дроб има около 0,3 от електронната плътност на водата. Радиологичната дълбочина е по-малка, затова дозата зад него е по-висока. Затова плановете се смятат с CT плътности.', 'Lung has about 0.3 of water’s electron density, so the radiological depth is smaller and the dose behind it higher – why plans use CT densities.')
   }
 ]

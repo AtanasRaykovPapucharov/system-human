@@ -1,11 +1,16 @@
 <template>
-  <LabShell :title="$t('lab.sims.radiation.name')" icon="sym_r_wifi_tethering" :stars="stars">
+  <LabShell :title="$t('lab.sims.radiation.name')" icon="sym_r_wifi_tethering" :stars="stars" :max-stars="goals.length">
     <template #stage>
-      <div ref="host" class="stage-host" />
+      <div v-show="mode !== 'instruments'" ref="host" class="stage-host" />
+      <div v-show="mode === 'instruments'" ref="instHost" class="stage-host" />
       <div class="stage-hud">
         <q-btn-toggle v-model="mode" no-caps unelevated rounded toggle-color="primary" color="dark" text-color="white" :options="modes" />
       </div>
-      <div v-if="mode === 'penetration'" class="stage-meter">
+      <div v-if="mode === 'instruments'" class="stage-meter">
+        <span class="stage-meter__label">{{ tx(T.pulses) }}</span>
+        <b>{{ pulseCount }}</b>
+      </div>
+      <div v-else-if="mode === 'penetration'" class="stage-meter">
         <span class="stage-meter__label">{{ tx(T.detector) }}</span>
         <b>{{ cps }}</b><small> {{ tx(T.cps) }}</small>
       </div>
@@ -53,6 +58,8 @@
     </template>
 
     <!-- ───────── dosimetry ───────── -->
+    <InstrumentsPanel v-else-if="mode === 'instruments'" ref="instPanel" :scene="det" @pulse-label="pulseCount = $event" />
+
     <template v-else>
       <section class="lab-card">
         <h2 class="t-h3">{{ tx(T.source) }}</h2>
@@ -119,11 +126,13 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, watch, onMounted, onBeforeUnmount, nextTick, shallowRef } from 'vue'
 import LabShell from 'components/lab/LabShell.vue'
 import { useLab } from 'src/composables/useLab'
 import { RADIATION_TYPES, BARRIERS, SOURCES } from 'src/data/physics'
 import { createRadiationScene } from 'src/three/lab/radiationScene'
+import { createDetectorScene } from 'src/three/lab/detectorScene'
+import InstrumentsPanel from 'components/lab/InstrumentsPanel.vue'
 import { t } from 'src/data/helpers'
 
 defineOptions({ name: 'RadiationLab' })
@@ -131,6 +140,8 @@ const { stars, has, award, run, feedback, tx } = useLab('radiation')
 
 const T = {
   pen: t('Проникване', 'Penetration'),
+  inst: t('Уреди', 'Instruments'),
+  pulses: t('Импулси', 'Pulses'),
   dos: t('Дозиметрия', 'Dosimetry'),
   detector: t('Гайгер–Мюлер брояч', 'Geiger–Müller counter'),
   cps: t('имп/s', 'cps'),
@@ -166,12 +177,16 @@ const T = {
 const SYMBOL = { alpha: 'α', beta: 'β', gamma: 'γ', neutron: 'n' }
 const modes = computed(() => [
   { value: 'penetration', label: tx(T.pen) },
+  { value: 'instruments', label: tx(T.inst) },
   { value: 'dosimetry', label: tx(T.dos) }
 ])
 const goals = [
   { id: 'predict', label: t('Предскажи правилно кой материал спира α, β, γ и n', 'Correctly predict what stops α, β, γ and n') },
   { id: 'inverse', label: t('Без екран: отдалечи се от 1 m на 2 m и виж как дозата пада 4 пъти', 'Without a shield: step back from 1 m to 2 m and see the dose fall fourfold') },
-  { id: 'alara', label: t('Изпълни задачата ALARA с Co-60 под 5 µSv', 'Complete the Co-60 ALARA task under 5 µSv') }
+  { id: 'alara', label: t('Изпълни задачата ALARA с Co-60 под 5 µSv', 'Complete the Co-60 ALARA task under 5 µSv') },
+  { id: 'regions', label: t('Настрой газов детектор като йонизационна камера, пропорционален и GM брояч (3 пъти)', 'Set a gas detector as ion chamber, proportional and GM counter (3 times)') },
+  { id: 'deadtime', label: t('Коригирай скоростта на броене за мъртвото време на GM брояча', 'Correct a GM count rate for dead time') },
+  { id: 'detector', label: t('Избери правилния уред за 3 задачи', 'Pick the right instrument for 3 tasks') }
 ]
 
 const host = ref(null)
@@ -266,9 +281,23 @@ watch(continuous, (v) => {
     run()
   }
 })
-watch(mode, (m) => {
-  sim?.setMode(m)
+// instruments use their own 3D stage, created on first visit
+const instHost = ref(null)
+const instPanel = ref(null)
+const det = shallowRef(null)
+const pulseCount = ref(0)
+watch(mode, async (m) => {
   continuous.value = false
+  if (m === 'instruments') {
+    sim?.setPaused(true)
+    await nextTick()
+    if (!det.value) det.value = createDetectorScene(instHost.value, { onPulse: () => instPanel.value?.onPulse() })
+    else det.value.setPaused(false)
+    return
+  }
+  det.value?.setPaused(true)
+  sim?.setPaused(false)
+  sim?.setMode(m)
   syncDos()
 })
 
@@ -288,6 +317,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   clearInterval(timer)
   sim?.dispose()
+  det.value?.dispose()
 })
 </script>
 

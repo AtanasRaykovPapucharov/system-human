@@ -6,7 +6,8 @@ export default {
   },
   lab: {
     title: 'Medical physics lab',
-    lead: 'Interactive 3D simulations: ionising radiation and dosimetry, linac radiotherapy, mammography, CT, MRI and PET. Earn stars in each one.',
+    lead: 'Interactive 3D simulations. Start with dosimetry in three steps: basics, ionising radiation and instruments, measurements in phantoms. Then radiotherapy, mammography, CT, MRI and PET. Earn stars in each one.',
+    step: 'Step {n}',
     stars: '{n} of {total} stars',
     trackText: 'You are on the “Physician” track. Switch to “Medical physicist” for daily lab missions and titles like “Radiotherapy physicist”.',
     trackBtn: 'Become a medical physicist',
@@ -14,7 +15,9 @@ export default {
     quizText: 'Dosimetry, radiation protection, radiotherapy, CT, MRI and PET – with an explanation after every answer.',
     quizBtn: 'Start the quiz',
     sims: {
-      radiation: { name: 'Ionising radiation and dosimetry', text: 'Fire α, β, γ and neutrons through different barriers, then apply ALARA with time, distance and shielding.' },
+      basics: { name: 'Dosimetry – basics', text: 'Every dosimetric quantity: fluence, kerma, exposure, absorbed dose, dose rate, equivalent and effective dose. 3D kerma vs dose, unit converter, E calculator.' },
+      phantom: { name: 'Dosimetry in phantoms', text: 'A scanning water phantom: PDDs, profiles, TPR20,10, R50. Tissue-equivalent phantoms with heterogeneities and TRS-398 calibration.' },
+      radiation: { name: 'Ionising radiation and dosimetry', text: 'Penetration of α, β, γ and neutrons, the measuring instruments (ionisation chambers, GM counter, scintillators, semiconductors, TLD, film, calorimeter) and ALARA.' },
       linac: { name: 'Radiotherapy: the linac', text: 'Plan beams, MLC and weights. Cover the tumour, spare the organs at risk and check the DVH.' },
       ct: { name: 'Computed tomography', text: 'Rotating tube, sinogram, back projection and FBP. Windows, HU and the dose–noise trade-off.' },
       mri: { name: 'Magnetic resonance', text: 'Precession, Larmor resonance, T1/T2 relaxation and spin echo. Build T1- and T2-weighted images.' },

@@ -523,7 +523,7 @@ function openPart(id) {
 
 .labstrip__row {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin-top: 20px;
 }

@@ -74,6 +74,11 @@ export function createStage(container, { fov = 38, position = [2.2, 1.6, 2.6], t
       ticks.add(fn)
       return () => ticks.delete(fn)
     },
+    /** stop/resume rendering (e.g. while another stage is shown) */
+    setPaused(p) {
+      renderer.setAnimationLoop(p ? null : frame)
+      if (!p) last = performance.now()
+    },
     setDark(d) {
       hemi.groundColor.set(d ? '#13242c' : '#c9d6d4')
     },
