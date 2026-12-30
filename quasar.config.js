@@ -20,6 +20,10 @@ export default defineConfig((ctx) => {
     extras: [],
 
     build: {
+      // <gbh-hub-link> е custom element от gamebookhub.com/embed/hub-link.js
+      viteVuePluginOptions: {
+        template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('gbh-') } }
+      },
       target: {
         browser: ['es2022', 'firefox115', 'chrome115', 'safari15.4'],
         node: 'node20'

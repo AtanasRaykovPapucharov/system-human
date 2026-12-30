@@ -2,10 +2,8 @@
   <q-layout view="hHh lpR fFf" class="main-layout">
     <q-header class="app-header" :class="{ 'is-flat': fullscreen }">
       <div class="app-header__inner">
-        <!-- отворена през Game Book Hub: връщане към игрите в хъба -->
-        <q-btn v-if="inHub" flat round dense icon="sym_r_arrow_back" :href="`${HUB_URL}/#games`" aria-label="Game Book Hub" class="hub-back">
-          <q-tooltip>Game Book Hub</q-tooltip>
-        </q-btn>
+        <!-- обратно към Game Book Hub (блокът „Apps“; на телефон – само логото) -->
+        <gbh-hub-link to="apps"></gbh-hub-link>
         <router-link to="/" class="brand" :aria-label="$t('nav.home')">
           <BrandMark />
           <span v-if="$q.screen.gt.xs" class="brand__name">{{ $t('app.name') }}</span>
@@ -52,7 +50,6 @@
 </template>
 
 <script setup>
-import { HUB_URL, inHub } from 'src/hub.js'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useQuasar } from 'quasar'
