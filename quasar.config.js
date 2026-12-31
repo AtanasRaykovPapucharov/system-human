@@ -67,10 +67,39 @@ export default defineConfig((ctx) => {
     pwa: {
       workboxMode: 'GenerateSW',
       injectPwaMetaTags: true,
-      extendGenerateSWOptions(cfg) {
+      // (Quasar извиква pwa.extendPWAGenerateSWOptions – досега името беше грешно и настройките не важаха)
+      extendPWAGenerateSWOptions(cfg) {
         cfg.cleanupOutdatedCaches = true
         cfg.maximumFileSizeToCacheInBytes = 3 * 1024 * 1024
         cfg.navigateFallbackDenylist = [/^\/api\//]
+        // Game Book Hub: страниците винаги минават през мрежата, за да стигнат до пазача (middleware.js):
+        // той приема ?gbh_token от хъба и подновява бисквитката за вход. Без мрежа – последната запазена страница.
+        // (Иначе service worker-ът връща index.html от кеша и при изтекла бисквитка файловете получават 401 „Unauthorized“.)
+        // Без предварително кеширане: инсталирането не бива да зависи от бисквитката (иначе старият
+        // service worker остава завинаги). Файловете се пазят, докато се ползват – и после работят и без мрежа.
+        cfg.navigateFallback = null
+        cfg.globPatterns = []
+        cfg.runtimeCaching = [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: { cacheName: 'gbh-pages', networkTimeoutSeconds: 6, cacheableResponse: { statuses: [200] } }
+          },
+          {
+            // файловете с хеш в името не се променят
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/assets/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'gbh-assets', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 400 } }
+          },
+          {
+            urlPattern: ({ url, sameOrigin, request }) => sameOrigin && request.method === 'GET' && !/\/(sw\.js|workbox-[^/]*\.js)$/.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'gbh-files', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 300 } }
+          },
+          ...(cfg.runtimeCaching || [])
+        ]
+        cfg.skipWaiting = true
+        cfg.clientsClaim = true
       }
     }
   }
