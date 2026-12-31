@@ -13,7 +13,7 @@ export default {
   stats: [
     { value: t('~2 м²', '~2 m²'), label: t('площ при възрастен', 'surface in an adult') },
     { value: t('~4 кг', '~4 kg'), label: t('тегло', 'weight') },
-    { value: t('~28 дни', '~28 days'), label: t('обновяване на епидермиса', 'epidermis turnover') }
+    { value: t('~4–6 седм.', '~4–6 weeks'), label: t('обновяване на епидермиса', 'epidermis turnover') }
   ],
   process: {
     title: t('Как кожата пази температурата', 'How skin controls temperature'),

@@ -80,7 +80,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick, shallowRef } from 'vue'
 import LabShell from 'components/lab/LabShell.vue'
-import { useLab, jet } from 'src/composables/useLab'
+import { useLab, jet, scratchCanvas } from 'src/composables/useLab'
 import { PLANS, LIMITS, computeDose, dvh, apertureWidth } from 'src/lab/linacDose'
 import { createLinacScene } from 'src/three/lab/linacScene'
 import { t } from 'src/data/helpers'
@@ -198,9 +198,7 @@ function drawPlan() {
     g.fill()
   }
   // dose wash
-  const off = document.createElement('canvas')
-  off.width = r.nx
-  off.height = r.ny
+  const off = scratchCanvas('linac-dose', r.nx, r.ny)
   const og = off.getContext('2d')
   const img = og.createImageData(r.nx, r.ny)
   for (let j = 0; j < r.ny; j++) {

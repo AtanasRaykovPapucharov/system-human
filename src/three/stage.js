@@ -8,7 +8,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
  */
 export function createStage(container, { fov = 38, position = [2.2, 1.6, 2.6], target = [0, 0.6, 0], dark = true, minDistance = 0.6, maxDistance = 9 } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  // phones/tablets: a 1.5× cap keeps the image sharp at a fraction of the GPU cost
+  const coarse = window.matchMedia?.('(pointer: coarse)').matches
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2))
   renderer.setClearColor(0x000000, 0)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -51,7 +53,24 @@ export function createStage(container, { fov = 38, position = [2.2, 1.6, 2.6], t
     ticks.forEach((fn) => fn(dt, now / 1000))
     renderer.render(scene, camera)
   }
-  renderer.setAnimationLoop(frame)
+  // render only while wanted (setPaused), the tab is visible and the canvas is on screen
+  let userPaused = false
+  let offscreen = false
+  let running = false
+  function sync() {
+    const on = !disposed && !userPaused && !offscreen && document.visibilityState !== 'hidden'
+    if (on === running) return
+    running = on
+    renderer.setAnimationLoop(on ? frame : null)
+    if (on) last = performance.now()
+  }
+  document.addEventListener('visibilitychange', sync)
+  const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver((e) => {
+    offscreen = !e[e.length - 1].isIntersecting
+    sync()
+  }) : null
+  io?.observe(container)
+  sync()
 
   function resize() {
     const w = container.clientWidth || 1
@@ -76,8 +95,8 @@ export function createStage(container, { fov = 38, position = [2.2, 1.6, 2.6], t
     },
     /** stop/resume rendering (e.g. while another stage is shown) */
     setPaused(p) {
-      renderer.setAnimationLoop(p ? null : frame)
-      if (!p) last = performance.now()
+      userPaused = !!p
+      sync()
     },
     setDark(d) {
       hemi.groundColor.set(d ? '#13242c' : '#c9d6d4')
@@ -85,6 +104,8 @@ export function createStage(container, { fov = 38, position = [2.2, 1.6, 2.6], t
     dispose() {
       disposed = true
       renderer.setAnimationLoop(null)
+      document.removeEventListener('visibilitychange', sync)
+      io?.disconnect()
       ro.disconnect()
       controls.dispose()
       scene.traverse((o) => {

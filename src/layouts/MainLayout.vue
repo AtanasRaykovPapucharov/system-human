@@ -73,7 +73,7 @@ const nav = [
   { to: '/explore', label: 'nav.explore', icon: 'sym_r_accessibility_new' },
   { to: '/er', label: 'nav.er', icon: 'sym_r_emergency' },
   { to: '/lab', label: 'nav.lab', icon: 'sym_r_science' },
-  { to: '/quiz', label: 'nav.learn', icon: 'sym_r_school', also: ['/cards', '/diseases', '/glossary', '/imaging'] },
+  { to: '/quiz', label: 'nav.learn', icon: 'sym_r_school', also: ['/cards', '/diseases', '/glossary', '/imaging', '/pharma', '/hormones', '/peptides'] },
   { to: '/career', label: 'nav.career', icon: 'sym_r_badge', desktopOnly: true }
 ]
 const mobileNav = nav.filter((n) => !n.desktopOnly)

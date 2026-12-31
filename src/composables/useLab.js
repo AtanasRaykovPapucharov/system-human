@@ -60,3 +60,16 @@ export function hot(v) {
   const x = Math.max(0, Math.min(1, v))
   return [Math.min(255, x * 3 * 255), Math.max(0, Math.min(255, (x * 3 - 1) * 255)), Math.max(0, Math.min(255, (x * 3 - 2) * 255))]
 }
+
+const scratch = new Map()
+/** A reusable off-screen canvas (avoids allocating a new one on every redraw). */
+export function scratchCanvas(key, w, h) {
+  let c = scratch.get(key)
+  if (!c) {
+    c = document.createElement('canvas')
+    scratch.set(key, c)
+  }
+  if (c.width !== w) c.width = w
+  if (c.height !== h) c.height = h
+  return c
+}

@@ -25,6 +25,9 @@ const routes = [
       { path: 'lab/mammo', name: 'lab-mammo', component: () => import('pages/lab/MammoLab.vue') },
       { path: 'lab/pet', name: 'lab-pet', component: () => import('pages/lab/PetLab.vue') },
       { path: 'cards', name: 'cards', component: () => import('pages/CardsPage.vue') },
+      { path: 'pharma', name: 'pharma', component: () => import('pages/PharmaPage.vue') },
+      { path: 'hormones', name: 'hormones', component: () => import('pages/HormonesPage.vue') },
+      { path: 'peptides', name: 'peptides', component: () => import('pages/PeptidesPage.vue') },
       { path: 'glossary', name: 'glossary', component: () => import('pages/GlossaryPage.vue') },
       { path: 'about', name: 'about', component: () => import('pages/AboutPage.vue') }
     ]

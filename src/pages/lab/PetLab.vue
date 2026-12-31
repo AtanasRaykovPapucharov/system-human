@@ -69,7 +69,7 @@
 <script setup>
 import { ref, reactive, watch, onMounted, onBeforeUnmount } from 'vue'
 import LabShell from 'components/lab/LabShell.vue'
-import { useLab, hot } from 'src/composables/useLab'
+import { useLab, hot, scratchCanvas } from 'src/composables/useLab'
 import { createPet, LESION_SITES, LESION_R, decay, suv } from 'src/lab/pet'
 import { N, PX } from 'src/lab/ct'
 import { createPetScene } from 'src/three/lab/petScene'
@@ -191,8 +191,7 @@ function draw() {
   } else {
     for (let k = 0; k < N * N; k++) img.data[k * 4 + 3] = 255
   }
-  const off = document.createElement('canvas')
-  off.width = off.height = N
+  const off = scratchCanvas('pet-img', N, N)
   off.getContext('2d').putImageData(img, 0, 0)
   g.imageSmoothingEnabled = true
   g.drawImage(off, 0, 0, cv.width, cv.height)

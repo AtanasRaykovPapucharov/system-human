@@ -21,6 +21,12 @@
           <span class="t-small t-muted">{{ $t('quiz.physicsText') }}</span>
           <span v-if="progress.quizBest.physics" class="topic__best t-small">{{ $t('quiz.best', { pct: progress.quizBest.physics }) }}</span>
         </button>
+        <button v-for="tp in TOPICS" :key="tp.id" class="topic" type="button" :style="{ '--c': tp.color }" @click="start(tp.id)">
+          <q-icon :name="tp.icon" size="26px" />
+          <span class="topic__name">{{ tx(tp.name) }}</span>
+          <span class="t-small t-muted">{{ $t('quiz.questions', { n: 10 }) }}</span>
+          <span v-if="progress.quizBest[tp.id]" class="topic__best t-small">{{ $t('quiz.best', { pct: progress.quizBest[tp.id] }) }}</span>
+        </button>
         <button v-for="s in systems" :key="s.id" class="topic" type="button" :style="{ '--c': s.color }" @click="start(s.id)">
           <q-icon :name="s.icon" size="26px" />
           <span class="topic__name">{{ tx(s.name) }}</span>
@@ -84,7 +90,8 @@
       <div class="result__actions">
         <q-btn unelevated no-caps color="primary" icon="sym_r_replay" :label="$t('quiz.again')" @click="start(topic)" />
         <q-btn outline no-caps :label="$t('quiz.chooseSystem')" class="quiz__btn" @click="stage = 'pick'" />
-        <q-btn flat no-caps :label="topic === 'physics' ? $t('nav.imaging') : $t('quiz.toAtlas')" :to="topic === 'physics' ? '/imaging' : topic === 'all' ? '/explore' : `/explore/${topic}`" />
+        <q-btn v-if="topicsById[topic]" flat no-caps :icon="topicsById[topic].icon" :label="tx(topicsById[topic].name)" :to="topicsById[topic].path" />
+        <q-btn v-else flat no-caps :label="topic === 'physics' ? $t('nav.imaging') : $t('quiz.toAtlas')" :to="topic === 'physics' ? '/imaging' : topic === 'all' ? '/explore' : `/explore/${topic}`" />
       </div>
     </section>
   </q-page>
@@ -98,7 +105,8 @@ import { useProgressStore } from 'stores/progress'
 import { useSettingsStore } from 'stores/settings'
 import { useGameStore, XP } from 'stores/game'
 import { useTx } from 'src/composables/useTx'
-import { generateQuiz, generatePhysicsQuiz } from 'src/composables/quizGenerator'
+import { generateQuiz, generatePhysicsQuiz, generateBankQuiz } from 'src/composables/quizGenerator'
+import { TOPICS, topicsById } from 'src/data/topics'
 import { useRoute } from 'vue-router'
 import StudyTabs from 'components/StudyTabs.vue'
 
@@ -118,11 +126,16 @@ const answer = ref(null)
 const score = ref(0)
 
 const current = computed(() => questions.value[i.value])
-const color = computed(() => systemsById[topic.value]?.color || 'var(--accent)')
-const topicName = computed(() => (topic.value === 'all' ? t('quiz.allSystems') : topic.value === 'physics' ? t('quiz.physics') : tx(systemsById[topic.value].name)))
+const color = computed(() => systemsById[topic.value]?.color || topicsById[topic.value]?.color || 'var(--accent)')
+const topicName = computed(() => {
+  if (topic.value === 'all') return t('quiz.allSystems')
+  if (topic.value === 'physics') return t('quiz.physics')
+  return tx((systemsById[topic.value] || topicsById[topic.value]).name)
+})
 const route = useRoute()
 onMounted(() => {
-  if (route.query.topic === 'physics' || systemsById[route.query.topic] || route.query.topic === 'all') start(String(route.query.topic))
+  const q = String(route.query.topic || '')
+  if (q === 'physics' || q === 'all' || systemsById[q] || topicsById[q]) start(q)
 })
 const pct = computed(() => Math.round((score.value / Math.max(1, questions.value.length)) * 100))
 const partHome = computed(() => (current.value?.partId ? partsById[current.value.partId].home : ''))
@@ -134,7 +147,7 @@ const promptText = computed(() => {
 
 function start(id) {
   topic.value = id
-  questions.value = id === 'physics' ? generatePhysicsQuiz(10) : generateQuiz(id, 10, settings.sex)
+  questions.value = id === 'physics' ? generatePhysicsQuiz(10) : topicsById[id] ? generateBankQuiz(topicsById[id].quiz, 10, id) : generateQuiz(id, 10, settings.sex)
   i.value = 0
   score.value = 0
   answer.value = null

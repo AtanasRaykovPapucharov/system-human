@@ -26,6 +26,9 @@ export default {
     }
   },
   nav: {
+    pharma: 'Pharmaceutics',
+    hormones: 'Hormones',
+    peptides: 'Peptides',
     lab: 'Physics',
     home: 'Home',
     explore: 'Atlas',
@@ -346,6 +349,20 @@ export default {
     ctaText: 'Order tests for patients in the ER or take the medical physics quiz.',
     ctaBtn: 'Go to the ER',
     ctaQuiz: 'Physics quiz'
+  },
+  topic: {
+    learnedShort: 'Cards learned: {n}',
+    learned: 'Learned: {n} of {total}',
+    quiz: 'Quiz – 10 questions',
+    disclaimer: 'Study information. It does not replace a doctor or pharmacist and is not treatment or dosing advice.',
+    search: 'Search this section…',
+    sections: 'Sections',
+    aa: '{n} aa',
+    learn: 'Mark as learned',
+    done: 'Learned',
+    atlas: 'Show in the atlas',
+    homeTitle: 'Pharmaceutics, hormones, peptides',
+    homeLead: 'Concise reference cards, a pharmacokinetics simulator, hormone axes and peptides in 3D.'
   },
   glossary: {
     title: 'Glossary',

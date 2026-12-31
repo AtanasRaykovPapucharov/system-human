@@ -138,8 +138,8 @@ export default {
       name: t('Артериална хипертония', 'Hypertension'),
       parts: ['arteries', 'aorta', 'heart'],
       desc: t(
-        'Трайно повишено кръвно налягане над 140/90 mmHg. Наричат я „тихия убиец“, защото често не дава оплаквания.',
-        'Persistently high blood pressure above 140/90 mmHg. It is called the “silent killer” because it often causes no symptoms.'
+        'Трайно повишено кръвно налягане – 140/90 mmHg или повече при повторни измервания в кабинет. Наричат я „тихия убиец“, защото често не дава оплаквания.',
+        'Persistently high blood pressure – 140/90 mmHg or more on repeated office readings. It is called the “silent killer” because it often causes no symptoms.'
       ),
       symptoms: L(['Често без симптоми', 'Often no symptoms'], ['Главоболие, шум в ушите', 'Headache, ringing in the ears'], ['Световъртеж', 'Dizziness']),
       causes: t('Много сол, наднормено тегло, стрес, алкохол, наследственост, бъбречни болести.', 'Too much salt, excess weight, stress, alcohol, heredity, kidney disease.'),
@@ -177,8 +177,8 @@ export default {
       name: t('Предсърдно мъждене', 'Atrial fibrillation'),
       parts: ['heart'],
       desc: t(
-        'Най-честата ритъмна аритмия: предсърдията трептят хаотично вместо да се съкращават ритмично.',
-        'The most common rhythm disorder: the atria quiver chaotically instead of contracting rhythmically.'
+        'Най-честото ритъмно нарушение: предсърдията трептят хаотично вместо да се съкращават ритмично, а пулсът става неравномерен.',
+        'The most common rhythm disorder: the atria quiver chaotically instead of contracting rhythmically, and the pulse becomes irregular.'
       ),
       symptoms: L(['Неправилно сърцебиене', 'Irregular heartbeat'], ['Умора, задух', 'Fatigue, breathlessness'], ['Повишен риск от инсулт', 'Higher stroke risk']),
       causes: t('Възраст, хипертония, сърдечни заболявания, алкохол, щитовидна болест.', 'Age, hypertension, heart disease, alcohol, thyroid disease.'),

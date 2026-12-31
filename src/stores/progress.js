@@ -14,7 +14,9 @@ export const useProgressStore = defineStore('progress', {
     /** flashcards (Leitner boxes): { [partId]: { box: 1..5, due: ms timestamp } } */
     cards: {},
     /** unlocked achievement ids → unlock time */
-    badges: {}
+    badges: {},
+    /** study cards read in Pharmaceutics / Hormones / Peptides, e.g. "pharma:pk:halflife" */
+    topics: new Set()
   }),
   getters: {
     systemProgress: (state) => (systemId) => {
@@ -39,6 +41,14 @@ export const useProgressStore = defineStore('progress', {
         this.studied.add(partId)
         game.addXp(XP.study, 'study')
       }
+    },
+    /** A card in a topic section (pharma/hormones/peptides) was read. */
+    markTopic(key) {
+      if (!key || this.topics.has(key)) return
+      this.topics.add(key)
+      const game = useGameStore()
+      game.addXp(XP.study, 'study')
+      game.track('topic')
     },
     markDisease(id) {
       if (!id) return
@@ -81,12 +91,13 @@ export const useProgressStore = defineStore('progress', {
       this.findBest = {}
       this.cards = {}
       this.badges = {}
+      this.topics = new Set()
     }
   }
 })
 
 export function initProgressPersistence(store) {
-  persist(store, 'sh.progress', ['studied', 'diseasesSeen', 'quizBest', 'findBest', 'cards', 'badges'])
+  persist(store, 'sh.progress', ['studied', 'diseasesSeen', 'quizBest', 'findBest', 'cards', 'badges', 'topics'])
 }
 
 if (import.meta.hot) {

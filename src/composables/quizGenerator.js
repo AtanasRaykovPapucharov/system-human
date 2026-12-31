@@ -174,3 +174,20 @@ export function generatePhysicsQuiz(count = 10) {
   }
   return out
 }
+
+/**
+ * A quiz drawn from a fixed question bank: [{ q, o: [4 options], a, e }].
+ * Options are shuffled, so the right answer is never always first.
+ */
+export function generateBankQuiz(bank, count = 10, prefix = 'q') {
+  return shuffle(bank.map((b, i) => ({ b, i })))
+    .slice(0, count)
+    .map(({ b, i }) => ({
+      kind: 'bank',
+      key: `${prefix}${i}`,
+      prompt: { key: 'quiz.q.raw', params: { text: b.q } },
+      options: shuffle(b.o.map((label, k) => ({ id: `${prefix}${i}_${k}`, label }))),
+      answer: `${prefix}${i}_${b.a}`,
+      explain: b.e
+    }))
+}

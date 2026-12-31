@@ -12,6 +12,9 @@ const tabs = [
   { to: '/cards', icon: 'sym_r_style', label: 'nav.cards' },
   { to: '/diseases', icon: 'sym_r_coronavirus', label: 'nav.diseases' },
   { to: '/imaging', icon: 'sym_r_radiology', label: 'nav.imaging' },
+  { to: '/pharma', icon: 'sym_r_medication', label: 'nav.pharma' },
+  { to: '/hormones', icon: 'sym_r_hub', label: 'nav.hormones' },
+  { to: '/peptides', icon: 'sym_r_polymer', label: 'nav.peptides' },
   { to: '/glossary', icon: 'sym_r_menu_book', label: 'nav.glossary' }
 ]
 </script>

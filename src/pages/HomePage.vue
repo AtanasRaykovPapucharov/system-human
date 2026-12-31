@@ -81,6 +81,20 @@
       </div>
     </section>
 
+    <section class="block labstrip">
+      <header class="block__head">
+        <h2 class="t-h1">{{ $t('topic.homeTitle') }}</h2>
+        <p class="t-body t-muted measure">{{ $t('topic.homeLead') }}</p>
+      </header>
+      <div class="labstrip__row">
+        <router-link v-for="tp in TOPIC_META" :key="tp.id" :to="tp.path" class="labtile" :style="{ '--c': tp.color }">
+          <q-icon :name="tp.icon" size="28px" class="labtile__icon" />
+          <b>{{ tx(tp.name) }}</b>
+          <span class="t-small t-muted">{{ topicCount(tp.id) }}</span>
+        </router-link>
+      </div>
+    </section>
+
     <section class="block">
       <header class="block__head">
         <h2 class="t-h1">{{ $t('home.systemsTitle') }}</h2>
@@ -143,8 +157,12 @@ import { SIMS } from 'pages/lab/sims'
 import MissionsCard from 'components/game/MissionsCard.vue'
 import { useGameStore } from 'stores/game'
 import { tipOfDay } from 'src/data/tips'
+import { TOPIC_META } from 'src/data/topicsMeta'
 
 defineOptions({ name: 'HomePage' })
+
+/** cards already learned in a topic section (keys are prefixed with the topic id) */
+const topicCount = (id) => t('topic.learnedShort', { n: [...progress.topics].filter((k) => k.startsWith(id + ':')).length })
 
 const { t, tm, rt } = useI18n()
 const { tx } = useTx()

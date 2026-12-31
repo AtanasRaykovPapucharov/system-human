@@ -88,7 +88,7 @@
 <script setup>
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import LabShell from 'components/lab/LabShell.vue'
-import { useLab } from 'src/composables/useLab'
+import { useLab, scratchCanvas } from 'src/composables/useLab'
 import { N, PX, TISSUES, WINDOWS, LESION_SPOTS, LESION_R, makePhantom, project, filter, backproject, toHU, ctDose } from 'src/lab/ct'
 import { createCtScene } from 'src/three/lab/ctScene'
 import { t } from 'src/data/helpers'
@@ -251,8 +251,7 @@ function draw() {
     img.data[i * 4 + 2] = v
     img.data[i * 4 + 3] = 255
   }
-  const off = document.createElement('canvas')
-  off.width = off.height = N
+  const off = scratchCanvas('ct-img', N, N)
   off.getContext('2d').putImageData(img, 0, 0)
   g.imageSmoothingEnabled = true
   g.drawImage(off, 0, 0, cv.width, cv.height)
@@ -278,9 +277,7 @@ function draw() {
       simg.data[o + 3] = 255
     }
   })
-  const so = document.createElement('canvas')
-  so.width = N
-  so.height = rows
+  const so = scratchCanvas('ct-sino', N, rows)
   so.getContext('2d').putImageData(simg, 0, 0)
   sg.imageSmoothingEnabled = false
   sg.drawImage(so, 0, 0, sc.width, sc.height)

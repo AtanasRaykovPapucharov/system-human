@@ -55,6 +55,7 @@ export const MISSIONS = [
   { id: 'quiz_correct', event: 'quizCorrect', target: 8, icon: 'sym_r_quiz', name: t('Отговори вярно на {n} въпроса', 'Answer {n} questions correctly') },
   { id: 'cards', event: 'card', target: 10, icon: 'sym_r_style', name: t('Преговори {n} флашкарти', 'Review {n} flashcards') },
   { id: 'find', event: 'findCorrect', target: 5, icon: 'sym_r_target', name: t('Намери {n} органа на модела', 'Find {n} organs on the model') },
+  { id: 'topics', event: 'topic', target: 4, icon: 'sym_r_medication', name: t('Научи {n} карти за лекарства, хормони или пептиди', 'Learn {n} cards on drugs, hormones or peptides') },
   { id: 'diseases', event: 'disease', target: 3, icon: 'sym_r_coronavirus', name: t('Прочети за {n} заболявания', 'Read about {n} diseases') },
   { id: 'imaging', event: 'imagingCorrect', target: 3, icon: 'sym_r_radiology', name: t('Избери правилно изследване {n} пъти', 'Order the right scan {n} times') },
   { id: 'lab', event: 'labRun', target: 2, icon: 'sym_r_science', name: t('Завърши {n} опита в лабораторията', 'Complete {n} lab experiments') },

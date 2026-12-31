@@ -78,6 +78,7 @@ export class AnatomyScene {
     this.renderer.domElement.classList.add('anatomy-canvas')
     this._onLost = (e) => {
       e.preventDefault()
+      this._lost = true
       this.renderer.setAnimationLoop(null)
       this.onContextLost?.()
     }
@@ -130,7 +131,24 @@ export class AnatomyScene {
     this.applyViewOffset()
     this.applyView(this.view, true)
     this.frameView(false)
-    this.renderer.setAnimationLoop(() => this.tick())
+    // render only while the tab is visible and the canvas is on screen
+    this._running = false
+    this._offscreen = false
+    this._syncLoop = () => {
+      const on = !this.disposed && !this._lost && !this._offscreen && document.visibilityState !== 'hidden'
+      if (on === this._running) return
+      this._running = on
+      this.renderer.setAnimationLoop(on ? () => this.tick() : null)
+    }
+    document.addEventListener('visibilitychange', this._syncLoop)
+    if (typeof IntersectionObserver !== 'undefined') {
+      this._io = new IntersectionObserver((e) => {
+        this._offscreen = !e[e.length - 1].isIntersecting
+        this._syncLoop()
+      })
+      this._io.observe(container)
+    }
+    this._syncLoop()
     this.onReady?.()
   }
 
@@ -698,6 +716,8 @@ export class AnatomyScene {
   dispose() {
     this.disposed = true
     this.renderer?.setAnimationLoop(null)
+    if (this._syncLoop) document.removeEventListener('visibilitychange', this._syncLoop)
+    this._io?.disconnect()
     this.resizeObserver?.disconnect()
     const el = this.renderer?.domElement
     if (el) {
