@@ -83,18 +83,18 @@ export default defineConfig((ctx) => {
           {
             urlPattern: ({ request }) => request.mode === 'navigate',
             handler: 'NetworkFirst',
-            options: { cacheName: 'gbh-pages', networkTimeoutSeconds: 6, cacheableResponse: { statuses: [200] } }
+            options: { cacheName: 'system-human-pages', networkTimeoutSeconds: 6, cacheableResponse: { statuses: [200] } }
           },
           {
             // файловете с хеш в името не се променят
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/assets/'),
             handler: 'CacheFirst',
-            options: { cacheName: 'gbh-assets', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 400 } }
+            options: { cacheName: 'system-human-assets', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 400 } }
           },
           {
             urlPattern: ({ url, sameOrigin, request }) => sameOrigin && request.method === 'GET' && !/\/(sw\.js|workbox-[^/]*\.js)$/.test(url.pathname),
             handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'gbh-files', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 300 } }
+            options: { cacheName: 'system-human-files', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 300 } }
           },
           ...(cfg.runtimeCaching || [])
         ]
